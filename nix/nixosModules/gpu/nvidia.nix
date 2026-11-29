@@ -30,8 +30,7 @@ in
         mesa
         virtualgl
 
-        # NVTop
-        nvtopPackages.nvidia
+        nvtop
 
         # CUDA
         cudatoolkit

@@ -23,6 +23,7 @@ in
       antigravity-cli
       antigravity-hub
       codegraph
+      tokscale
     ];
   };
 }

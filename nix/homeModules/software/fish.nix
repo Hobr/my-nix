@@ -25,6 +25,12 @@ in
 
       interactiveShellInit = ''
         set -g fish_greeting
+
+        if type -q gh; and gh auth status >/dev/null 2>&1
+          set -gx GH_TOKEN (gh auth token)
+          set -gx GITHUB_TOKEN $GH_TOKEN
+          set -gx NIX_CONFIG "access-tokens = github.com=$GH_TOKEN"
+        end
       '';
 
       plugins = [

@@ -19,7 +19,7 @@ in
       # 签名
       signing = {
         format = "openpgp";
-        key = "0FD726E34F50F5B0";
+        key = "FA76BF63A9A6F0EC";
         signByDefault = true;
       };
 

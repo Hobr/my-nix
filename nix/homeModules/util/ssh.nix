@@ -21,10 +21,14 @@ in
       enableDefaultConfig = false;
 
       settings = {
+
         "github.com" = mkIf config.home.proxy.enable {
           HostName = "ssh.github.com";
           User = "git";
           Port = 443;
+          addKeysToAgent = "yes";
+          identityFile = "~/.ssh/id_ed25519";
+          identitiesOnly = true;
           ProxyCommand = "${pkgs.netcat}/bin/nc -v -x 127.0.0.1:7891 %h %p";
         };
 

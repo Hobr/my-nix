@@ -128,11 +128,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796111013,
-        "narHash": "sha256-nHnNQoNE/eg7RNG8VirQZAZm67tdiLmpYjjBvXror90=",
+        "lastModified": 1796118441,
+        "narHash": "sha256-YmKTP4vk7h20rxN93AUsqKCifbhDbD+mUH7VP49rrF4=",
         "owner": "brsvh",
         "repo": "chinese-fonts-overlay",
-        "rev": "cdd0366efd33872c3b47b66a27a972af7bf5ee9e",
+        "rev": "22093085754a824b9e7084f6bcf1e592f3dc70a1",
         "type": "github"
       },
       "original": {

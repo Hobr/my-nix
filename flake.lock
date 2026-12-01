@@ -128,11 +128,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796033328,
-        "narHash": "sha256-VLXvXHNgEGHNNMLx90Q/GFyqlyOqxgiAGcCMNhki7gk=",
+        "lastModified": 1796111013,
+        "narHash": "sha256-nHnNQoNE/eg7RNG8VirQZAZm67tdiLmpYjjBvXror90=",
         "owner": "brsvh",
         "repo": "chinese-fonts-overlay",
-        "rev": "166e782c1b7741dcd7db46be5f4075e50a5d1ed4",
+        "rev": "cdd0366efd33872c3b47b66a27a972af7bf5ee9e",
         "type": "github"
       },
       "original": {
@@ -409,11 +409,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796023183,
-        "narHash": "sha256-ztHGYLB6srW8YYeEIFwNIkO5GxJb9gZnSoTh1c2t6d4=",
+        "lastModified": 1796115054,
+        "narHash": "sha256-VMktAc+34E3jRU+RF0aLw5wYkotxkn3IPfRfHOAXgvo=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e9bd83900ed60d13f70c85a69de5d7e39d2fe2bd",
+        "rev": "78b42e93451e979ba2abcbe46db09732deb7d3e0",
         "type": "github"
       },
       "original": {

@@ -123,11 +123,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796203802,
-        "narHash": "sha256-kuo06ROJN8UKFxcy5gBTxPO6nPv8zfTzOvaukObolrg=",
+        "lastModified": 1796208527,
+        "narHash": "sha256-rzv547EQBucVErU4XJBcUkeEAooxXwCgDMECFHkxnXg=",
         "owner": "brsvh",
         "repo": "chinese-fonts-overlay",
-        "rev": "622aecf7bbf7d073fe0d21ed0e0d926e1a9a3310",
+        "rev": "e8b29727342e6cef3238c0d9f901c0526a81379e",
         "type": "github"
       },
       "original": {
@@ -548,11 +548,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1796177921,
-        "narHash": "sha256-kOB03+KUJ9xD8MdFee/OeGIrfhACwylN+1vQx8CAEvM=",
+        "lastModified": 1796207102,
+        "narHash": "sha256-MgmsYglv8+LHSk6Q5aUs1eMUFFhOxkhhJEjQOFEsYww=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "5aba7e250d379c6f9f9d0f4942d2b864a47ada9a",
+        "rev": "43844b09b2316c3e6c5949429378742b263e003d",
         "type": "github"
       },
       "original": {

@@ -20,6 +20,7 @@ in
       signing = {
         format = "openpgp";
         key = "FA76BF63A9A6F0EC";
+        signer = "${pkgs.sequoia-chameleon-gnupg}/bin/gpg-sq";
         signByDefault = true;
       };
 

@@ -17,7 +17,11 @@ in
       enable = true;
     };
 
-    home.packages = with pkgs; [ sops ];
+    home.packages = with pkgs; [
+      sops
+      sequoia-sq
+      (lib.hiPrio sequoia-chameleon-gnupg)
+    ];
 
     services.gnome-keyring = {
       enable = true;

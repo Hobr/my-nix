@@ -7,20 +7,6 @@
     ../hardware/handsonic/hardware.nix
   ];
 
-  # Uniwill/Tongfang
-  hardware.tuxedo-drivers = {
-    enable = false;
-    settings.charging-profile = "balanced";
-  };
-
-  # 临时取消
-  hardware.tuxedo-rs = {
-    enable = false;
-    tailor-gui.enable = false;
-  };
-
-  # boot.kernelModules = [ "uniwill_wmi" ];
-
   # 主机名
   networking.hostName = "handsonic";
 

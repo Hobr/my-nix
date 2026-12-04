@@ -95,6 +95,7 @@ in
       screen
       nitch
       bpftools_full
+      manix
 
       brightnessctl
       trash-cli

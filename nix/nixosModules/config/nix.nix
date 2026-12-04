@@ -61,10 +61,17 @@ in
 
         # GC
         gc = {
+          automatic = true;
           dates = "daily";
           options = "--delete-older-than 3d";
         };
       };
+
+    # Auto Nix GC Root Retention
+    services.angrr = {
+      enable = true;
+      period = "3d";
+    };
 
     # 文档
     documentation = {

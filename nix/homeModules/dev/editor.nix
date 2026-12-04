@@ -237,6 +237,9 @@ in
             ]
           ];
 
+          "nix.enableLanguageServer" = true;
+          "nix.serverPath" = "nil";
+
           "editor.cursorSmoothCaretAnimation" = "on";
           "editor.formatOnType" = false;
           "editor.inlineSuggest.enabled" = true;
@@ -336,6 +339,8 @@ in
 
       python3
       nodejs
+
+      nil
     ];
   };
 }

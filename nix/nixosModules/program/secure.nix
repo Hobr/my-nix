@@ -1,6 +1,5 @@
 {
   config,
-  options,
   lib,
   pkgs,
   ...
@@ -28,19 +27,22 @@ in
     # PAM
     security.pam.services = {
       greetd = {
-        enableGnomeKeyring = true;
+        oo7.enable = true;
         gnupg.enable = true;
       };
       login = {
-        enableGnomeKeyring = true;
+        oo7.enable = true;
         gnupg.enable = true;
       };
+      passwd.oo7.enable = true;
     };
 
-    # Gnome Keyring
+    # Keyring
+    services.oo7.enable = true;
     services.gnome.glib-networking.enable = true;
     services.dbus.packages = [ pkgs.gcr_3 ];
     programs.seahorse.enable = true;
+    xdg.portal.config.common."org.freedesktop.impl.portal.Secret" = [ "oo7-portal" ];
 
     # Logind
     services.logind = {

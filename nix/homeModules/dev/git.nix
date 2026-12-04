@@ -1,6 +1,5 @@
 {
   config,
-  options,
   lib,
   pkgs,
   ...
@@ -15,6 +14,7 @@ in
   config = mkIf cfg.enable {
     programs.git = {
       enable = true;
+      package = pkgs.gitFull;
 
       # 签名
       signing = {
@@ -43,6 +43,7 @@ in
         https.proxy = mkIf config.home.proxy.enable "http://127.0.0.1:7891";
 
         core.editor = "nano";
+        credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
         pull.rebase = true;
         branch.autosetuprebase = "always";
       };
@@ -91,7 +92,6 @@ in
     home.packages = with pkgs; [
       gh
       git-xet
-      git-credential-manager
     ];
   };
 }

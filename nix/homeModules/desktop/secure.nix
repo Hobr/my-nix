@@ -1,6 +1,5 @@
 {
   config,
-  options,
   lib,
   pkgs,
   ...
@@ -8,6 +7,7 @@
 with lib;
 let
   cfg = config.home.desktop.secure;
+  lockKeyring = "${pkgs.dbus}/bin/dbus-send --session --dest=org.freedesktop.secrets --type=method_call /org/freedesktop/secrets org.freedesktop.Secret.Service.Lock array:objpath:/org/freedesktop/secrets/collection/login || true";
 in
 {
   options.home.desktop.secure = {
@@ -38,13 +38,13 @@ in
       layout = [
         {
           label = "lock";
-          action = "swaylock";
+          action = "${lockKeyring}; swaylock";
           text = "Lock";
           keybind = "l";
         }
         {
           label = "hibernate";
-          action = "systemctl hibernate";
+          action = "${lockKeyring}; systemctl hibernate";
           text = "Hibernate";
           keybind = "h";
         }
@@ -62,7 +62,7 @@ in
         }
         {
           label = "suspend";
-          action = "systemctl suspend";
+          action = "${lockKeyring}; systemctl suspend";
           text = "Suspend";
           keybind = "u";
         }

@@ -22,6 +22,7 @@ in
           "--enable-zero-copy"
           "--use-gl=angle"
           "--use-angle=gl"
+          "--password-store=gnome-libsecret"
         ];
       })
     ];

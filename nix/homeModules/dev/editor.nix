@@ -41,6 +41,11 @@ in
     # Visual Studio Code
     programs.vscode = {
       enable = cfg.vscode;
+      package = pkgs.vscode.override {
+        commandLineArgs = [
+          "--password-store=gnome-libsecret"
+        ];
+      };
       mutableExtensionsDir = false;
 
       profiles.default = {

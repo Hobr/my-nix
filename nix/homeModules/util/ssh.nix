@@ -37,9 +37,15 @@ in
           User = "kanade";
           Port = 22;
         };
+
+        "*" = {
+          addKeysToAgent = "yes";
+        };
       };
     };
 
-    services.ssh-agent.enable = true;
+    home.sessionVariables = {
+      SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/gcr/ssh";
+    };
   };
 }

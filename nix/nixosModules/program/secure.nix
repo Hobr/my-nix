@@ -39,6 +39,7 @@ in
 
     # Keyring
     services.oo7.enable = true;
+    services.gnome.gcr-ssh-agent.enable = true;
     services.gnome.glib-networking.enable = true;
     services.dbus.packages = [ pkgs.gcr_3 ];
     programs.seahorse.enable = true;

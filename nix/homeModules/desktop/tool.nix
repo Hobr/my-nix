@@ -26,7 +26,7 @@ in
     home.packages = optionals cfg.clipboard [ pkgs.wl-clipboard ];
 
     # 消息通知
-    services.dunst.enable = cfg.notice;
+    services.swaync.enable = cfg.notice;
 
     # XDG
     xdg = {

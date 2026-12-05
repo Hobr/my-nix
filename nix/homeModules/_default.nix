@@ -63,7 +63,6 @@ with lib;
 
       # GC
       gc = {
-        automatic = true;
         dates = "daily";
         options = "--delete-older-than 3d";
       };

@@ -16,6 +16,7 @@
           age
           ssh-to-age
           disko
+          deploy-rs
         ];
       };
 

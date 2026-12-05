@@ -56,7 +56,7 @@
     };
 
     media = {
-      audio.enable = true;
+      audio.enable = false;
       video.enable = true;
       image.enable = true;
     };

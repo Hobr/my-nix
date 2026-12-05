@@ -1,0 +1,87 @@
+{ config, ... }:
+let
+  inherit (config.meta) user;
+in
+{
+  flake.modules.nixos.shell =
+    { pkgs, ... }:
+    {
+      programs.fish.enable = true;
+      users.defaultUserShell = pkgs.fish;
+
+      home-manager.users.${user}.imports = [ config.flake.modules.homeManager.shell ];
+    };
+
+  flake.modules.homeManager.shell =
+    { pkgs, ... }:
+    {
+      programs.fish = {
+        enable = true;
+
+        shellAbbrs = {
+          pr = "proxychains4";
+          rm = "trash-put";
+          cat = "bat";
+          v = "vim";
+        };
+
+        interactiveShellInit = ''
+          set -g fish_greeting
+
+          if type -q gh; and gh auth status >/dev/null 2>&1
+            set -gx GH_TOKEN (gh auth token)
+            set -gx GITHUB_TOKEN $GH_TOKEN
+            set -gx NIX_CONFIG "access-tokens = github.com=$GH_TOKEN"
+          end
+        '';
+
+        plugins = [
+          # 自动补全括号引号
+          {
+            name = "autopair.fish";
+            src = pkgs.fishPlugins.autopair.src;
+          }
+          # 完成提示
+          {
+            name = "done";
+            src = pkgs.fishPlugins.done.src;
+          }
+          # alias提示
+          {
+            name = "fish-you-should-use";
+            src = pkgs.fishPlugins.fish-you-should-use.src;
+          }
+          # Man页面着色
+          {
+            name = "colored_man_pages";
+            src = pkgs.fishPlugins.colored-man-pages.src;
+          }
+          # Bash兼容
+          {
+            name = "bass";
+            src = pkgs.fishPlugins.bass.src;
+          }
+          # fzf
+          {
+            name = "fzf-fish";
+            src = pkgs.fishPlugins.fzf-fish.src;
+          }
+        ];
+      };
+
+      home.shell.enableFishIntegration = true;
+
+      programs.atuin = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
+      programs.starship = {
+        enable = true;
+        presets = [
+          "nerd-font-symbols"
+          "jetpack"
+        ];
+      };
+    };
+}

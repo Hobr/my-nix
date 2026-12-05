@@ -5,11 +5,13 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
     ## Chaotic
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-    ## Flakelight
-    flakelight = {
-      url = "github:nix-community/flakelight";
-      inputs.nixpkgs.follows = "nixpkgs";
+    ## Flake-parts
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    ## Import-tree
+    import-tree.url = "github:vic/import-tree";
 
     # 环境
     ## Rootless
@@ -46,10 +48,5 @@
     chinese-fonts-overlay.url = "github:brsvh/chinese-fonts-overlay/main";
   };
 
-  outputs =
-    { flakelight, ... }@inputs:
-    flakelight ./. {
-      inherit inputs;
-      systems = [ "x86_64-linux" ];
-    };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }

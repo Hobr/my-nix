@@ -1,0 +1,20 @@
+{
+  flake.modules.nixos.kernel =
+    { pkgs, ... }:
+    {
+      # 内核
+      boot = {
+        # 版本
+        kernelPackages = pkgs.linuxPackages_cachyos-bore;
+
+        # 内核参数
+        kernelParams = [ "systemd.gpt_auto=0" ];
+      };
+
+      # scx
+      services.scx-loader = {
+        enable = true;
+        config.default_sched = "scx_lavd";
+      };
+    };
+}

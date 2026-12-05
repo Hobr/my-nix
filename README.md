@@ -6,9 +6,7 @@
 
 修改内容:
 
-- _system\common\system\boot.nix_ 暂时**systemd-boot.enable=true**
-- _system\common\system\secureboot.nix_
-  暂时**lanzaboote.enable=false**, 注释**loader.systemd-boot.enable**
+- _modules/hosts/handsonic/default.nix_ 暂时把 `nixos.boot-secure` 替换为 `nixos.boot-systemd`
 
 ```bash
 sudo -i
@@ -75,13 +73,13 @@ reboot
 nmcli
 rm ~/.config/hypr/hypyland.conf
 
-# Home
+# 切换配置
 nix-shell -p git
-make home
+make switch
 reboot
 
 # 安全启动
-# 恢复 system\common\system\secureboot.nix lanzaboote.enable=true, loader.systemd-boot.enable
+# 恢复 modules/hosts/handsonic/default.nix 中的 nixos.boot-secure（替换 nixos.boot-systemd）
 sudo bootctl status
 sudo sbctl create-keys
 sudo sbctl verify

@@ -1,0 +1,27 @@
+{ config, ... }:
+let
+  inherit (config.meta) user;
+in
+{
+  flake.modules.nixos.docker =
+    { pkgs, ... }:
+    {
+      virtualisation.docker = {
+        enable = true;
+        enableOnBoot = true;
+        autoPrune.enable = true;
+        storageDriver = "btrfs";
+        daemon.settings = {
+          experimental = true;
+          live-restore = true;
+          registry-mirrors = [ "https://docker.m.daocloud.io" ];
+        };
+      };
+
+      environment.systemPackages = with pkgs; [
+        compose2nix
+      ];
+
+      users.users.${user}.extraGroups = [ "docker" ];
+    };
+}

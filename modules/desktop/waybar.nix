@@ -98,7 +98,7 @@
             tooltip-format = "Connected to {essid} {ifname} via {gwaddr}";
             tooltip-format-wifi = "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes} 󰕒 {bandwidthUpBytes}";
             tooltip-format-ethernet = "{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes} 󰕒 {bandwidthUpBytes}";
-            on-click-right = "ghostty -e nmtui";
+            on-click-right = "kitty -e nmtui";
           };
 
           tray = {

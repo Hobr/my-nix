@@ -21,6 +21,10 @@ in
         channel.enable = false;
 
         settings = {
+          connect-timeout = 5;
+          fallback = true;
+          warn-dirty = false;
+
           experimental-features = [
             "cgroups"
             "nix-command"

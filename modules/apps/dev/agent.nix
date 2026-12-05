@@ -13,7 +13,7 @@
 
       home.packages = [
         llmAgents.antigravity-cli
-        pkgs.antigravity-hub
+        llmAgents.antigravity-hub
         llmAgents.codegraph
         llmAgents.tokscale
       ];

@@ -25,6 +25,7 @@ in
       nixos.docker
       nixos.virt
       nixos.proxy
+      nixos.guix
 
       ./_hardware.nix
       (import ./_filesystem.nix { inherit uid; })

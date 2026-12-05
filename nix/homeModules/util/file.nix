@@ -12,13 +12,15 @@ in
   options.home.util.file.enable = mkEnableOption "file";
 
   config = mkIf cfg.enable {
-    home.packages = with pkgs; [
-      # 资源管理器
-      nemo-with-extensions
+    # 终端
+    programs.yazi = {
+      enable = true;
+      enableFishIntegration = true;
+    };
 
-      # 解压
-      file-roller
-      nemo-fileroller
+    # 图形
+    home.packages = with pkgs; [
+      nautilus
     ];
   };
 }

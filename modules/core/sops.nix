@@ -1,13 +1,52 @@
-{ inputs, ... }:
 {
-  flake.modules.nixos.sops = {
-    imports = [ inputs.sops-nix.nixosModules.sops ];
+  config,
+  inputs,
+  self,
+  ...
+}:
+let
+  inherit (config.meta) user homeDirectory;
+in
+{
+  flake.modules.nixos.sops =
+    { config, ... }:
+    {
+      imports = [ inputs.sops-nix.nixosModules.sops ];
 
-    sops = {
-      age.sshKeyPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
-      gnupg.sshKeyPaths = [ ];
+      sops = {
+        defaultSopsFile = self + "/secrets/common.yaml";
+        age.sshKeyPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
+        gnupg.sshKeyPaths = [ ];
+
+        secrets = {
+          github_token = {
+            owner = user;
+            group = "users";
+            mode = "0440";
+          };
+
+          ssh_private_key = {
+            owner = user;
+            group = "users";
+            mode = "0600";
+            path = "${homeDirectory}/.ssh/id_ed25519";
+          };
+        };
+
+        templates."nix-access-tokens.conf" = {
+          content = ''
+            access-tokens = github.com=${config.sops.placeholder.github_token}
+          '';
+          owner = user;
+          group = "users";
+          mode = "0440";
+        };
+      };
+
+      nix.extraOptions = ''
+        !include ${config.sops.templates."nix-access-tokens.conf".path}
+      '';
     };
-  };
 
   flake.modules.homeManager.sops = {
     imports = [ inputs.sops-nix.homeManagerModules.sops ];

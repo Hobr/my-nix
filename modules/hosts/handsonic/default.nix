@@ -30,42 +30,50 @@ in
       (import ./_filesystem.nix { inherit uid; })
       ./_kernel.nix
 
-      {
-        networking.hostName = "handsonic";
+      (
+        { config, ... }:
+        {
+          networking.hostName = "handsonic";
 
-        users.users.${user} = {
-          isNormalUser = true;
-          inherit uid;
-          hashedPassword = "$y$j9T$C0UuVeSpwcZT/Ig7k/IIK0$W0jxMqKUPiExoWaQ0TWiO8ZL9I5eg2t5MH8N/EBz2B0";
-          extraGroups = [
-            "wheel"
-            "networkmanager"
-            "dialout"
-            "video"
-          ];
-        };
+          sops.secrets.user_password = {
+            sopsFile = self + "/secrets/handsonic.yaml";
+            neededForUsers = true;
+          };
 
-        stylix.image = self + "/assets/wallpaper.jpg";
+          users.users.${user} = {
+            isNormalUser = true;
+            inherit uid;
+            hashedPasswordFile = config.sops.secrets.user_password.path;
+            extraGroups = [
+              "wheel"
+              "networkmanager"
+              "dialout"
+              "video"
+            ];
+          };
 
-        home-manager.users.${user} = {
-          imports = [ homeManager.obs ];
+          stylix.image = self + "/assets/wallpaper.jpg";
 
-          desktop.hyprland.monitors = [
-            {
-              output = "eDP-1";
-              mode = "2560x1440@165";
-              position = "auto";
-              scale = 1;
-            }
-            {
-              output = "HDMI-A-1";
-              mode = "2560x1440@144";
-              position = "auto";
-              scale = 1;
-            }
-          ];
-        };
-      }
+          home-manager.users.${user} = {
+            imports = [ homeManager.obs ];
+
+            desktop.hyprland.monitors = [
+              {
+                output = "eDP-1";
+                mode = "2560x1440@165";
+                position = "auto";
+                scale = 1;
+              }
+              {
+                output = "HDMI-A-1";
+                mode = "2560x1440@144";
+                position = "auto";
+                scale = 1;
+              }
+            ];
+          };
+        }
+      )
     ];
   };
 }

@@ -1,10 +1,16 @@
-.PHONY: boot switch update history clean
+.PHONY: boot switch check fmt update history clean
 
 boot:
 	nh os boot -a . -- --max-jobs 2
 
 switch:
 	nh os switch -a . -- --max-jobs 2
+
+check:
+	nix flake check
+
+fmt:
+	nix fmt
 
 update:
 	nix flake update --access-tokens "github.com=$$(gh auth token)"

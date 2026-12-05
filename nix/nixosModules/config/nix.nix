@@ -1,9 +1,7 @@
 {
   config,
-  options,
   lib,
   inputs,
-  pkgs,
   ...
 }:
 with lib;

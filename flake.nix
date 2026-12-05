@@ -6,7 +6,10 @@
     ## Chaotic
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     ## Flakelight
-    flakelight.url = "github:nix-community/flakelight";
+    flakelight = {
+      url = "github:nix-community/flakelight";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # 环境
     ## Rootless
@@ -47,5 +50,6 @@
     { flakelight, ... }@inputs:
     flakelight ./. {
       inherit inputs;
+      systems = [ "x86_64-linux" ];
     };
 }

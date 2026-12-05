@@ -20,6 +20,7 @@ in
       nixos.boot-secure
       nixos.tpm
       nixos.persist
+      nixos.sops
       nixos.nvidia
       nixos.docker
       nixos.virt

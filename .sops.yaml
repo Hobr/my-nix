@@ -1,0 +1,11 @@
+keys:
+  - &admin_hobr 24A9180E31ABCBE8B8F1CDC3FA76BF63A9A6F0EC
+  - &host_handsonic age1pz36z540s6pmslxy0rdmatpsgkqtjyz0q459h8x04h50lxeqj4rs3prxnk
+
+creation_rules:
+  - path_regex: secrets/(common|handsonic)\.ya?ml$
+    key_groups:
+      - pgp:
+          - *admin_hobr
+        age:
+          - *host_handsonic

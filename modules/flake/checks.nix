@@ -12,6 +12,9 @@
           statix
           nil
           nh
+          sops
+          age
+          ssh-to-age
         ];
       };
 

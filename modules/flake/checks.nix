@@ -15,6 +15,7 @@
           sops
           age
           ssh-to-age
+          disko
         ];
       };
 

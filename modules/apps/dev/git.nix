@@ -1,3 +1,7 @@
+{ config, ... }:
+let
+  inherit (config.meta) git;
+in
 {
   flake.modules.homeManager.git =
     { pkgs, ... }:
@@ -9,7 +13,7 @@
         # 签名
         signing = {
           format = "openpgp";
-          key = "FA76BF63A9A6F0EC";
+          key = git.signingKey;
           signer = "${pkgs.sequoia-chameleon-gnupg}/bin/gpg-sq";
           signByDefault = true;
         };
@@ -18,8 +22,7 @@
         settings = {
           # 用户信息
           user = {
-            name = "Hobr";
-            email = "mail@hobr.site";
+            inherit (git) name email;
           };
 
           # 默认分支名

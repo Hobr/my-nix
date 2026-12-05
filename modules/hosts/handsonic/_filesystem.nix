@@ -1,3 +1,33 @@
+{ uid }:
+let
+  btrfsOpts = [
+    "defaults"
+    "ssd"
+    "discard"
+    "noatime"
+    "space_cache=v2"
+    "compress=zstd"
+  ];
+
+  mkBtrfs = subvol: {
+    device = "/dev/mapper/system-root";
+    fsType = "btrfs";
+    options = btrfsOpts ++ [ "subvol=${subvol}" ];
+  };
+
+  ntfsOpts = [
+    "nofail"
+    "rw"
+    "discard"
+    "uid=${toString uid}"
+  ];
+
+  mkNtfs = uuid: {
+    device = "/dev/disk/by-uuid/${uuid}";
+    fsType = "ntfs3";
+    options = ntfsOpts;
+  };
+in
 {
   # LUKS
   boot.initrd.luks.devices.luksroot.device = "/dev/disk/by-uuid/9dda2070-f5bb-4518-8d38-fc8d71aa0e36";
@@ -23,73 +53,19 @@
     };
 
     # 持久化
-    "/persist" = {
-      device = "/dev/mapper/system-root";
-      fsType = "btrfs";
+    "/persist" = (mkBtrfs "@persist") // {
       neededForBoot = true;
-      options = [
-        "defaults"
-        "ssd"
-        "discard"
-        "noatime"
-        "space_cache=v2"
-        "compress=zstd"
-        "subvol=@persist"
-      ];
     };
 
     # Nix
-    "/nix" = {
-      device = "/dev/mapper/system-root";
-      fsType = "btrfs";
-      options = [
-        "defaults"
-        "ssd"
-        "discard"
-        "noatime"
-        "space_cache=v2"
-        "compress=zstd"
-        "subvol=@nix"
-      ];
-    };
+    "/nix" = mkBtrfs "@nix";
 
     # 用户
-    "/home" = {
-      device = "/dev/mapper/system-root";
-      fsType = "btrfs";
-      options = [
-        "defaults"
-        "ssd"
-        "discard"
-        "noatime"
-        "space_cache=v2"
-        "compress=zstd"
-        "subvol=@home"
-      ];
-    };
+    "/home" = mkBtrfs "@home";
 
     # Windows 分区
-    "/mnt/windows" = {
-      device = "/dev/disk/by-uuid/48EE4C37EE4C2014";
-      fsType = "ntfs3";
-      options = [
-        "nofail"
-        "rw"
-        "discard"
-        "uid=1000"
-      ];
-    };
-
-    "/mnt/data" = {
-      device = "/dev/disk/by-uuid/5A9C7E8B6EE23C3F";
-      fsType = "ntfs3";
-      options = [
-        "nofail"
-        "rw"
-        "discard"
-        "uid=1000"
-      ];
-    };
+    "/mnt/windows" = mkNtfs "48EE4C37EE4C2014";
+    "/mnt/data" = mkNtfs "5A9C7E8B6EE23C3F";
   };
 
   # 交换

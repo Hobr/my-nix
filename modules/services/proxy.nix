@@ -1,6 +1,9 @@
 { config, ... }:
 let
   inherit (config.meta) user;
+  inherit (config.meta.proxy) host port;
+  url = "http://${host}:${toString port}";
+  addr = "${host}:${toString port}";
 in
 {
   flake.modules.nixos.proxy =
@@ -17,7 +20,7 @@ in
         mihomo
       ];
 
-      networking.proxy.default = "http://127.0.0.1:7891";
+      networking.proxy.default = url;
 
       programs.proxychains = {
         enable = true;
@@ -29,14 +32,12 @@ in
           sock = {
             enable = true;
             type = "socks5";
-            host = "127.0.0.1";
-            port = 7891;
+            inherit host port;
           };
           http = {
             enable = true;
             type = "http";
-            host = "127.0.0.1";
-            port = 7891;
+            inherit host port;
           };
         };
       };
@@ -48,8 +49,8 @@ in
     { pkgs, ... }:
     {
       programs.git.settings = {
-        http.proxy = "http://127.0.0.1:7891";
-        https.proxy = "http://127.0.0.1:7891";
+        http.proxy = url;
+        https.proxy = url;
       };
 
       programs.ssh.settings."github.com" = {
@@ -59,7 +60,7 @@ in
         addKeysToAgent = "yes";
         identityFile = "~/.ssh/id_ed25519";
         identitiesOnly = true;
-        ProxyCommand = "${pkgs.netcat}/bin/nc -v -x 127.0.0.1:7891 %h %p";
+        ProxyCommand = "${pkgs.netcat}/bin/nc -v -x ${addr} %h %p";
       };
     };
 }

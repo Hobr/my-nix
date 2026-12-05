@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (config.meta) user;
+  inherit (config.meta) user uid;
   inherit (config.flake.modules) nixos homeManager;
 in
 {
@@ -26,7 +26,7 @@ in
       nixos.proxy
 
       ./_hardware.nix
-      ./_filesystem.nix
+      (import ./_filesystem.nix { inherit uid; })
       ./_kernel.nix
 
       {
@@ -34,7 +34,7 @@ in
 
         users.users.${user} = {
           isNormalUser = true;
-          uid = 1000;
+          inherit uid;
           hashedPassword = "$y$j9T$C0UuVeSpwcZT/Ig7k/IIK0$W0jxMqKUPiExoWaQ0TWiO8ZL9I5eg2t5MH8N/EBz2B0";
           extraGroups = [
             "wheel"

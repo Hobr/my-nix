@@ -22,11 +22,10 @@ in
       settings.mainBar = {
         position = "top";
         layer = "top";
-        height = 5;
         margin-top = 5;
         margin-bottom = 0;
-        margin-left = 500;
-        margin-right = 500;
+        margin-left = 15;
+        margin-right = 15;
 
         modules-left = [
           "hyprland/workspaces"
@@ -42,6 +41,7 @@ in
           "pulseaudio"
           "bluetooth"
           "network"
+          "battery"
         ];
 
         clock = {
@@ -55,7 +55,6 @@ in
 
         "hyprland/workspaces" = {
           active-only = false;
-          disable-scroll = true;
           sort-by = "number";
           format = "{icon}";
           on-click = "activate";
@@ -84,13 +83,13 @@ in
         memory = {
           format = "󰟜 {}%";
           format-alt = "󰟜 {used} GiB"; # 
-          interval = 2;
+          interval = 5;
         };
 
         cpu = {
           format = "  {usage}%";
           format-alt = "  {avg_frequency} GHz";
-          interval = 2;
+          interval = 5;
         };
 
         disk = {
@@ -102,9 +101,13 @@ in
         network = {
           format-wifi = "  {signalStrength}%";
           format-ethernet = "󰀂 ";
-          tooltip-format = "Connected to {essid} {ifname} via {gwaddr}";
           format-linked = "{ifname} (No IP)";
           format-disconnected = "󰖪 ";
+          format-alt = "󰇚 {bandwidthDownBytes} 󰕒 {bandwidthUpBytes}";
+          tooltip-format = "Connected to {essid} {ifname} via {gwaddr}";
+          tooltip-format-wifi = "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes} 󰕒 {bandwidthUpBytes}";
+          tooltip-format-ethernet = "{ifname}: {ipaddr}/{cidr}\n󰇚 {bandwidthDownBytes} 󰕒 {bandwidthUpBytes}";
+          on-click-right = "kitty -e nmtui";
         };
 
         tray = {
@@ -116,10 +119,16 @@ in
           format = "{icon} {volume}%";
           format-muted = "󰖁 ";
           format-icons = {
-            default = [ " " ];
+            headphone = " ";
+            default = [
+              " "
+              " "
+              " "
+            ];
           };
           scroll-step = 3;
           on-click = "pamixer -t";
+          on-click-right = "pavucontrol";
         };
 
         bluetooth = {
@@ -132,10 +141,32 @@ in
           tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
           on-click = "overskride";
         };
+
+        battery = {
+          bat = "BAT0";
+          adapter = "AC0";
+          states = {
+            warning = 30;
+            critical = 15;
+          };
+          format = "{icon} {capacity}%";
+          format-charging = "󰂄 {capacity}%";
+          format-plugged = " {capacity}%";
+          format-alt = "{icon} {time}";
+          format-icons = [
+            "󰁺"
+            "󰁻"
+            "󰁼"
+            "󰁽"
+            "󰁾"
+            "󰁿"
+            "󰂀"
+            "󰂁"
+            "󰂂"
+            "󰁹"
+          ];
+        };
       };
     };
-
-    # 状态栏
-    services.network-manager-applet.enable = true;
   };
 }

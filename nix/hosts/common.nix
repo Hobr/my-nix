@@ -42,6 +42,17 @@
 
     desk = {
       hyprland.enable = true;
+      waybar.enable = true;
+      menu.enable = true;
+      ime.enable = true;
+
+      tool = {
+        clipboard = true;
+        notice = true;
+        xdg = true;
+        pointer = true;
+        theme = true;
+      };
     };
 
     program = {
@@ -53,6 +64,54 @@
       ssh.enable = true;
       mosh.enable = true;
       zerotier.enable = true;
+    };
+
+    web = {
+      browser.enable = true;
+      im.enable = true;
+      mail.enable = false;
+      music.enable = true;
+      download.enable = true;
+      sync.enable = false;
+    };
+
+    software = {
+      docs.enable = true;
+      terminal.enable = true;
+    };
+
+    media = {
+      audio.enable = false;
+      video.enable = true;
+      image.enable = true;
+    };
+
+    dev = {
+      agent.enable = true;
+      git.enable = true;
+      gpg.enable = true;
+      nix.enable = true;
+      direnv.enable = true;
+      util.enable = true;
+
+      editor = {
+        vscode = true;
+      };
+    };
+
+    util = {
+      gnu.enable = true;
+      zellij.enable = true;
+      file.enable = true;
+      cli.enable = true;
+    };
+
+    pro = {
+      video.enable = false;
+      audio.enable = false;
+      image.enable = false;
+      obs.enable = true;
+      electron.enable = false;
     };
   };
 

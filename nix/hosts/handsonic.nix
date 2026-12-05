@@ -32,14 +32,33 @@
 
   nix.settings.trusted-users = [ "kanade" ];
   services.greetd.settings.initial_session.user = "kanade";
-  sys.program.ssh.user = "kanade";
 
   sys = {
+    user.name = "kanade";
+
     gpu.nvidia.enable = true;
+
+    desk.hyprland.monitor = [
+      {
+        output = "eDP-1";
+        mode = "2560x1440@165";
+        position = "auto";
+        scale = 1;
+      }
+      {
+        output = "HDMI-A-1";
+        mode = "2560x1440@144";
+        position = "auto";
+        scale = 1;
+      }
+    ];
 
     program = {
       virtual.enable = true;
       docker.enable = true;
     };
   };
+
+  # 壁纸
+  stylix.image = ../assets/wallpaper.jpg;
 }

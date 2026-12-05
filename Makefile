@@ -1,10 +1,10 @@
-.PHONY: os home update history clean
+.PHONY: boot switch update history clean
 
-os:
+boot:
 	nh os boot -a . -- --max-jobs 2
 
-home:
-	nh home switch -a . -- --max-jobs 2
+switch:
+	nh os switch -a . -- --max-jobs 2
 
 update:
 	nix flake update --access-tokens "github.com=$$(gh auth token)"

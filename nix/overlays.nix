@@ -1,5 +1,4 @@
-{ ... }:
-{
-  modifications = _final: prev: {
+_: {
+  modifications = _final: _prev: {
   };
 }

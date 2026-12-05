@@ -15,7 +15,7 @@ in
   config = {
     home-manager.users.${user} = {
       programs.mpv = {
-        enable = cfg.enable;
+        inherit (cfg) enable;
         package = pkgs.mpv.override {
           scripts = with pkgs.mpvScripts; [
             uosc

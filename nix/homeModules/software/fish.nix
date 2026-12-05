@@ -68,6 +68,11 @@ in
 
     home.shell.enableFishIntegration = true;
 
+    programs.atuin = {
+      enable = true;
+      enableFishIntegration = true;
+    };
+
     programs.starship = {
       enable = true;
       presets = [

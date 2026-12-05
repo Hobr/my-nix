@@ -53,6 +53,7 @@ in
     # fzf(fd)
     programs.fzf = {
       enable = true;
+      historyWidget.command = "";
     };
 
     # less

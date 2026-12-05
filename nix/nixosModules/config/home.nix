@@ -30,7 +30,6 @@ in
       backupFileExtension = "backup";
       extraSpecialArgs = { inherit inputs; };
       sharedModules = [
-        inputs.chaotic.homeModules.default
         inputs.nix-index-database.homeModules.default
       ];
 

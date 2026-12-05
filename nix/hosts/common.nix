@@ -118,6 +118,7 @@
   # 主题
   stylix = {
     enable = true;
+    enableReleaseChecks = false;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/sakura.yaml";
 
     # 指针

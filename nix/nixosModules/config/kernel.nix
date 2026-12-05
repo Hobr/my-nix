@@ -27,12 +27,5 @@ in
       enable = true;
       config.default_sched = "scx_bpfland";
     };
-
-    # Ananicy
-    services.ananicy = {
-      enable = true;
-      package = pkgs.ananicy-cpp;
-      rulesProvider = pkgs.ananicy-rules-cachyos_git;
-    };
   };
 }

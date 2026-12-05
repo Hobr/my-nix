@@ -11,11 +11,12 @@ in
   options.home.software.terminal.enable = mkEnableOption "terminal";
 
   config = mkIf cfg.enable {
-    programs.kitty = {
+    programs.ghostty = {
       enable = true;
-      extraConfig = ''
-        remember_window_size no
-      '';
+      enableFishIntegration = true;
+      settings = {
+        window-save-state = "never";
+      };
     };
   };
 }

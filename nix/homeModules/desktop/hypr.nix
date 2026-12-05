@@ -430,7 +430,7 @@ in
 
         bind = [
           # 软件
-          (mkExecBind (mkModKey "Q") "kitty")
+          (mkExecBind (mkModKey "Q") "ghostty")
           (mkExecBind (mkModKey "A") "google-chrome")
           (mkExecBind (mkModKey "E") "code")
           (mkExecBind (mkModKey "W") "fuzzel")

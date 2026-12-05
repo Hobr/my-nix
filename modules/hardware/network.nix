@@ -22,7 +22,10 @@
       useDHCP = lib.mkDefault true;
 
       # 防火墙
-      firewall.enable = false;
+      firewall = {
+        enable = true;
+        checkReversePath = "loose";
+      };
 
       # NetworkManager
       networkmanager = {

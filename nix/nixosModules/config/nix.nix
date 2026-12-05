@@ -56,12 +56,6 @@ in
             "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
           ];
         };
-
-        # GC
-        gc = {
-          dates = "daily";
-          options = "--delete-older-than 3d";
-        };
       };
 
     # Auto Nix GC Root Retention

@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 with lib;
@@ -16,6 +17,6 @@ in
       powerOnBoot = false;
     };
 
-    services.blueman.enable = true;
+    environment.systemPackages = [ pkgs.overskride ];
   };
 }

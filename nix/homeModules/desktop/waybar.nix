@@ -40,6 +40,7 @@ in
           "memory"
           "disk"
           "pulseaudio"
+          "bluetooth"
           "network"
         ];
 
@@ -119,6 +120,17 @@ in
           };
           scroll-step = 3;
           on-click = "pamixer -t";
+        };
+
+        bluetooth = {
+          format = "󰂯";
+          format-disabled = "󰂲";
+          format-off = "󰂲";
+          format-connected = "󰂱 {num_connections}";
+          tooltip-format = "{controller_alias}\t{controller_address}";
+          tooltip-format-connected = "{controller_alias}\t{controller_address}\n\n{device_enumerate}";
+          tooltip-format-enumerate-connected = "{device_alias}\t{device_address}";
+          on-click = "overskride";
         };
       };
     };

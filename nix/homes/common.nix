@@ -33,11 +33,6 @@
         pointer = true;
         theme = true;
       };
-
-      secure = {
-        lock = true;
-        logout = true;
-      };
     };
 
     web = {

@@ -442,7 +442,6 @@ in
 
           # 窗口
           (mkBind (mkModKey "X") "hl.dsp.window.close()" null)
-          (mkExecBind (mkModKey "M") "wlogout")
           (mkBind (mkModKey "F") ''hl.dsp.window.float({ action = "toggle" })'' null)
 
           (mkBind (mkModKey "left") ''hl.dsp.focus({ direction = "left" })'' null)

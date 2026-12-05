@@ -19,6 +19,9 @@
         frida-tools
         reqable
         proxypin
+
+        ventoy-full-gtk
+        rclone
       ];
     };
 }

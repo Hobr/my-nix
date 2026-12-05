@@ -433,8 +433,8 @@ in
           (mkExecBind (mkModKey "Q") "kitty")
           (mkExecBind (mkModKey "A") "google-chrome")
           (mkExecBind (mkModKey "E") "code")
-          (mkExecBind (mkModKey "W") "rofi -show drun")
-          (mkExecBind (mkModKey "V") "cliphist list | rofi -dmenu | cliphist decode | wl-copy")
+          (mkExecBind (mkModKey "W") "fuzzel")
+          (mkExecBind (mkModKey "V") "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy")
 
           # 截图
           (mkExecBind (mkModKey "PRINT") "hyprshot -m region")

@@ -2,7 +2,7 @@
   imports = [
     ./hypr.nix
     ./ime.nix
-    ./rofi.nix
+    ./fuzzel.nix
     ./secure.nix
     ./tool.nix
     ./waybar.nix

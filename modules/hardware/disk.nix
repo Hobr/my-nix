@@ -1,17 +1,20 @@
-{ config, inputs, ... }:
+{ config, ... }:
 let
   inherit (config.meta) user;
 in
 {
   flake.modules.nixos.persist = {
-    imports = [ inputs.impermanence.nixosModules.impermanence ];
-
     environment.persistence."/persist" = {
+      enable = true;
       hideMounts = true;
+      files = [
+        "/etc/machine-id"
+        "/etc/adjtime"
+      ];
       directories = [
         "/var/log"
-        "/var/lib"
-        "/etc"
+        "/var/lib/nixos"
+        "/var/lib/systemd"
         "/root"
       ];
     };
@@ -44,6 +47,11 @@ in
       enable = true;
       mountOnMedia = true;
     };
+
+    environment.persistence."/persist".directories = [
+      "/var/lib/btrfs"
+      "/var/lib/udisks2"
+    ];
 
     home-manager.users.${user}.imports = [ config.flake.modules.homeManager.disk-tools ];
   };

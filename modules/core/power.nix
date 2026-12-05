@@ -53,5 +53,10 @@
           HandlePowerKey = "suspend";
         };
       };
+
+      environment.persistence."/persist".directories = [
+        "/var/lib/upower"
+        "/var/lib/tlp"
+      ];
     };
 }

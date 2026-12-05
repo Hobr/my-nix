@@ -23,4 +23,8 @@
 
   # 电源管理
   powerManagement.enable = true;
+
+  environment.persistence."/persist".directories = [
+    "/var/lib/boltd"
+  ];
 }

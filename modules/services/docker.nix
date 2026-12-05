@@ -23,5 +23,12 @@ in
       ];
 
       users.users.${user}.extraGroups = [ "docker" ];
+
+      environment.persistence."/persist".directories = [
+        {
+          directory = "/var/lib/docker";
+          mode = "0710";
+        }
+      ];
     };
 }

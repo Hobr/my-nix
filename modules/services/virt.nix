@@ -23,5 +23,10 @@ in
         "qemu-libvirtd"
         "libvirtd"
       ];
+
+      environment.persistence."/persist".directories = [
+        "/var/lib/libvirt"
+        "/var/lib/qemu"
+      ];
     };
 }

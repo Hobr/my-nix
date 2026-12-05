@@ -42,6 +42,10 @@ in
         };
       };
 
+      environment.persistence."/persist".directories = [
+        "/var/lib/clash-verge-service"
+      ];
+
       home-manager.users.${user}.imports = [ config.flake.modules.homeManager.proxy ];
     };
 

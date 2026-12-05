@@ -26,6 +26,10 @@ in
         pavucontrol
       ];
 
+      environment.persistence."/persist".directories = [
+        "/var/lib/alsa"
+      ];
+
       home-manager.users.${user}.imports = [ config.flake.modules.homeManager.audio ];
     };
 

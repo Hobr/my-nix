@@ -19,5 +19,9 @@
         "fat"
         "tmpfs"
       ];
+
+      environment.persistence."/persist".directories = [
+        "/var/lib/fwupd"
+      ];
     };
 }

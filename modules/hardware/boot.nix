@@ -54,6 +54,12 @@ in
             ];
           };
         };
+
+        environment.persistence."/persist".directories = [
+          "/etc/secureboot"
+          "/etc/sbctl"
+          "/var/lib/sbctl"
+        ];
       };
 
     tpm = {
@@ -74,6 +80,17 @@ in
       };
 
       users.users.${user}.extraGroups = [ "tss" ];
+
+      environment.persistence."/persist".directories = [
+        {
+          directory = "/etc/tpm2_pkcs11";
+          group = "tss";
+          mode = "2770";
+        }
+        "/var/lib/pcrlock.d"
+        "/var/lib/tpm2-tss"
+        "/var/lib/tpm2-udev-trigger"
+      ];
     };
   };
 }

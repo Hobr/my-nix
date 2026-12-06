@@ -66,18 +66,13 @@ in
     # llvm-vs-code-extensions.lldb-dap
     # vadimcn.vscode-lldb
 
-    # .NET
-    ms-dotnettools.csdevkit
-    ms-dotnettools.csharp
-    vytautassurvila.csharp-ls
-
     # JS
     ms-vscode.js-debug
     dbaeumer.vscode-eslint
     esbenp.prettier-vscode
     oxc.oxc-vscode
     astro-build.astro-vscode
-    # svelte.svelte-vscode
+    svelte.svelte-vscode
     # vue.volar
     # vitest.explorer
     # bradlc.vscode-tailwindcss
@@ -114,7 +109,7 @@ in
     # vscjava.vscode-java-test
     # vscjava.vscode-maven
     # vscjava.vscode-java-dependency
-    vscjava.vscode-gradle
+    # vscjava.vscode-gradle
 
     # Fortran
     # fortran-lang.linter-gfortran
@@ -140,7 +135,7 @@ in
     davidanson.vscode-markdownlint
 
     # Arb(Translate)
-    google.arb-editor
+    # google.arb-editor
 
     # Docker
     # ms-azuretools.vscode-docker

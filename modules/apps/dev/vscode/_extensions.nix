@@ -66,6 +66,11 @@ in
     # llvm-vs-code-extensions.lldb-dap
     # vadimcn.vscode-lldb
 
+    # .NET
+    ms-dotnettools.csdevkit
+    ms-dotnettools.csharp
+    vytautassurvila.csharp-ls
+
     # JS
     ms-vscode.js-debug
     dbaeumer.vscode-eslint

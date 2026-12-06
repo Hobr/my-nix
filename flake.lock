@@ -123,11 +123,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796499389,
-        "narHash": "sha256-AwvSMh6vdXKQaf7wFEFSok4S9zeCfnKLc6iF1/jKdhM=",
+        "lastModified": 1796538186,
+        "narHash": "sha256-ag16SPXr759cpTgoACFfDhmYdUg84CzcqZSvK/Ik/KA=",
         "owner": "brsvh",
         "repo": "chinese-fonts-overlay",
-        "rev": "8040506aafdc73ca50774679626948369fbd7b5f",
+        "rev": "7b7e682d3df1a1d50f433b3a9812115c7b37b69a",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796538556,
-        "narHash": "sha256-JzopT6aNKMWwrtY62a/wH+h32Yqh0JokbA6ufBO1QpI=",
+        "lastModified": 1796539101,
+        "narHash": "sha256-GdbvJgIiMohnFfsPAjgdZemY50qJgypTSupd6pDVfns=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "5ca78f1aa0b92d5ab65ba66b48ff55ecec600721",
+        "rev": "08b7e31f36a9e1edbbe03075e53bf384193cb41d",
         "type": "github"
       },
       "original": {
@@ -518,11 +518,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796454161,
-        "narHash": "sha256-gtff7dB7zYCvrOvkA+EJUW4MDtJXoLHWCMuV58B6OLw=",
+        "lastModified": 1796539930,
+        "narHash": "sha256-u6UTlw49vrOo8rW6hwSaTkharoI5+KwEY1kHZm8nnp8=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "620bcd394fef29ab18cd20c140bdf06f542c86b3",
+        "rev": "4897c215f6b79fb4eff6a26637a90312c806d806",
         "type": "github"
       },
       "original": {

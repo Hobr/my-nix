@@ -123,11 +123,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796538186,
-        "narHash": "sha256-ag16SPXr759cpTgoACFfDhmYdUg84CzcqZSvK/Ik/KA=",
+        "lastModified": 1796560784,
+        "narHash": "sha256-gB07oW+oq4fr608WHzTCKzlUacsKLDY/VlH9lpNzuY8=",
         "owner": "brsvh",
         "repo": "chinese-fonts-overlay",
-        "rev": "7b7e682d3df1a1d50f433b3a9812115c7b37b69a",
+        "rev": "06ff7851fdc969a8c46a18c93dce8a42ef1be831",
         "type": "github"
       },
       "original": {
@@ -478,11 +478,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1796539101,
-        "narHash": "sha256-GdbvJgIiMohnFfsPAjgdZemY50qJgypTSupd6pDVfns=",
+        "lastModified": 1796604418,
+        "narHash": "sha256-1zBbc8D1ZU+CZdwH2yO8e3rYrkAj2EnI3JDThr9qYpU=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "08b7e31f36a9e1edbbe03075e53bf384193cb41d",
+        "rev": "3d1aa2959243879016500dbbb65276a96a1f0155",
         "type": "github"
       },
       "original": {
@@ -610,11 +610,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1796525482,
-        "narHash": "sha256-tBU01U4strQiZdyREKbHyNpVVuzfDZ3+eaUkja+A3mI=",
+        "lastModified": 1796606491,
+        "narHash": "sha256-YhYWpfioR9hCv0RNZTwewnyUK0/ruP3zRmQ7wctCSTQ=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "e155c0251757310b6e327168e99feb40543989e1",
+        "rev": "cb0825c061d17a0112b0dadcf49b680a896fefc4",
         "type": "github"
       },
       "original": {

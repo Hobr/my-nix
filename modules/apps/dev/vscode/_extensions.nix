@@ -73,9 +73,9 @@ in
     oxc.oxc-vscode
     astro-build.astro-vscode
     svelte.svelte-vscode
+    bradlc.vscode-tailwindcss
     # vue.volar
     # vitest.explorer
-    # bradlc.vscode-tailwindcss
 
     # Golang
     golang.go

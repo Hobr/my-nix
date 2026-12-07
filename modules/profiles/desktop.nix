@@ -26,7 +26,6 @@ in
       homeManager.browser
       homeManager.im
       homeManager.download
-      homeManager.music
       homeManager.media-video
       homeManager.media-image
     ];

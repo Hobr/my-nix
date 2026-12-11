@@ -10,6 +10,7 @@ in
       nixos.bluetooth
       nixos.stylix
       nixos.hyprland
+      nixos.sync
     ];
 
     home-manager.users.${user}.imports = [ homeManager.desktop ];
@@ -26,7 +27,6 @@ in
       homeManager.browser
       homeManager.im
       homeManager.download
-      homeManager.sync
       homeManager.media-video
       homeManager.media-image
     ];

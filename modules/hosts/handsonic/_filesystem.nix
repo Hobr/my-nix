@@ -1,7 +1,6 @@
 { uid }:
 let
   btrfsOpts = [
-    "defaults"
     "ssd"
     "discard=async"
     "noatime"
@@ -18,8 +17,10 @@ let
   ntfsOpts = [
     "nofail"
     "rw"
+    "noatime"
     "discard"
     "uid=${toString uid}"
+    "gid=100"
   ];
 
   mkNtfs = uuid: {
@@ -33,6 +34,7 @@ in
   boot.initrd.luks.devices.luksroot = {
     device = "/dev/disk/by-uuid/9dda2070-f5bb-4518-8d38-fc8d71aa0e36";
     allowDiscards = true;
+    bypassWorkqueues = true;
   };
 
   # 挂载
@@ -41,7 +43,15 @@ in
     "/boot" = {
       device = "/dev/disk/by-uuid/532D-B974";
       fsType = "vfat";
-      options = [ "umask=0077" ];
+      options = [
+        "umask=0077"
+        "noatime"
+        "nosuid"
+        "nodev"
+        "noexec"
+        "x-systemd.automount"
+        "x-systemd.idle-timeout=60"
+      ];
     };
 
     # 根目录
@@ -49,8 +59,7 @@ in
       device = "none";
       fsType = "tmpfs";
       options = [
-        "defaults"
-        "size=16G"
+        "size=8G"
         "mode=755"
       ];
     };

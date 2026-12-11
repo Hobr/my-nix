@@ -8,7 +8,6 @@ let
   inherit (config.meta) user;
 
   btrfsOpts = [
-    "defaults"
     "ssd"
     "discard=async"
     "noatime"
@@ -32,7 +31,13 @@ let
                   type = "filesystem";
                   format = "vfat";
                   mountpoint = "/boot";
-                  mountOptions = [ "umask=0077" ];
+                  mountOptions = [
+                    "umask=0077"
+                    "noatime"
+                    "nosuid"
+                    "nodev"
+                    "noexec"
+                  ];
                 };
               };
 
@@ -72,7 +77,10 @@ let
           content = {
             type = "luks";
             name = "luksroot";
-            settings.allowDiscards = true;
+            settings = {
+              allowDiscards = true;
+              bypassWorkqueues = true;
+            };
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
@@ -101,7 +109,7 @@ let
                 "@swap" = {
                   mountpoint = "/.swapvol";
                   mountOptions = [ "noatime" ];
-                  swap.swapfile.size = "32G";
+                  swap.swapfile.size = "16G";
                 };
               };
             };
@@ -112,8 +120,7 @@ let
       nodev."/" = {
         fsType = "tmpfs";
         mountOptions = [
-          "defaults"
-          "size=16G"
+          "size=8G"
           "mode=755"
         ];
       };
@@ -137,6 +144,10 @@ in
       ];
 
       fileSystems."/persist".neededForBoot = true;
+      fileSystems."/boot".options = [
+        "x-systemd.automount"
+        "x-systemd.idle-timeout=60"
+      ];
       systemd.tmpfiles.rules = [ "d /data 0755 ${user} users -" ];
     };
   };

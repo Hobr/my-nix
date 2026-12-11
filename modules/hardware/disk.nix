@@ -30,11 +30,7 @@ in
     # Btrfs Scrub
     services.btrfs.autoScrub = {
       enable = true;
-      fileSystems = [
-        "/nix"
-        "/home"
-        "/persist"
-      ];
+      fileSystems = [ "/nix" ];
       interval = "weekly";
     };
 

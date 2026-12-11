@@ -3,10 +3,10 @@ let
   btrfsOpts = [
     "defaults"
     "ssd"
-    "discard"
+    "discard=async"
     "noatime"
     "space_cache=v2"
-    "compress=zstd"
+    "compress=zstd:1"
   ];
 
   mkBtrfs = subvol: {
@@ -30,7 +30,10 @@ let
 in
 {
   # LUKS
-  boot.initrd.luks.devices.luksroot.device = "/dev/disk/by-uuid/9dda2070-f5bb-4518-8d38-fc8d71aa0e36";
+  boot.initrd.luks.devices.luksroot = {
+    device = "/dev/disk/by-uuid/9dda2070-f5bb-4518-8d38-fc8d71aa0e36";
+    allowDiscards = true;
+  };
 
   # 挂载
   fileSystems = {

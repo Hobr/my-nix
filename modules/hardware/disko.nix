@@ -10,10 +10,10 @@ let
   btrfsOpts = [
     "defaults"
     "ssd"
-    "discard"
+    "discard=async"
     "noatime"
     "space_cache=v2"
-    "compress=zstd"
+    "compress=zstd:1"
   ];
 
   btrfsLuksLayout = {

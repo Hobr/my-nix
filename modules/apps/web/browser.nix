@@ -6,11 +6,11 @@
       home.packages = [
         (pkgs.google-chrome.override {
           commandLineArgs = [
-            "--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks,PlatformHEVCDecoderSupport"
+            "--enable-features=WaylandWindowDecorations,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks,PlatformHEVCDecoderSupport"
             "--ignore-gpu-blocklist"
             "--enable-zero-copy"
             "--use-gl=angle"
-            "--use-angle=vulkan"
+            "--use-angle=gl"
             "--password-store=gnome-libsecret"
           ];
         })

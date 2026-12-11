@@ -35,6 +35,11 @@ in
           credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
           pull.rebase = true;
           branch.autosetuprebase = "always";
+          push.autoSetupRemote = true;
+          fetch.prune = true;
+          diff.algorithm = "histogram";
+          merge.conflictStyle = "zdiff3";
+          rerere.enabled = true;
         };
 
         # LFS

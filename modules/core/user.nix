@@ -33,6 +33,7 @@ in
         };
 
         programs.home-manager.enable = true;
+        programs.nix-index-database.comma.enable = true;
         systemd.user.startServices = "sd-switch";
       };
     };

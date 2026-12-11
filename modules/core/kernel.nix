@@ -16,5 +16,21 @@
         enable = true;
         config.default_sched = "scx_lavd";
       };
+
+      # 内存压缩交换
+      zramSwap = {
+        enable = true;
+        algorithm = "zstd";
+        memoryPercent = 50;
+        priority = 100;
+      };
+
+      # OOM 保护
+      systemd.oomd = {
+        enable = true;
+        enableRootSlice = true;
+        enableSystemSlice = true;
+        enableUserSlices = true;
+      };
     };
 }

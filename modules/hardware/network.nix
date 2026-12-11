@@ -43,6 +43,9 @@
       };
     };
 
+    # NetworkManager-wait-online
+    systemd.services.NetworkManager-wait-online.enable = false;
+
     environment.persistence."/persist".directories = [
       {
         directory = "/etc/NetworkManager/system-connections";

@@ -28,5 +28,11 @@ in
         "/var/lib/libvirt"
         "/var/lib/qemu"
       ];
+
+      # Btrfs 上关闭 VM 镜像目录 CoW, 避免碎片与写放大
+      systemd.tmpfiles.rules = [
+        "d /var/lib/libvirt/images 0711 root root -"
+        "h /var/lib/libvirt/images - - - - +C"
+      ];
     };
 }

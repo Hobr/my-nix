@@ -60,7 +60,7 @@ nix --experimental-features "nix-command flakes" run github:nix-community/disko/
 
 ### 检查与初始化
 
-```fish
+```bash
 # 检查
 systemctl --failed
 findmnt / /boot /nix /home /persist /data /.swapvol
@@ -69,14 +69,11 @@ ls -ld /data
 
 # 虚拟机镜像目录禁用 Btrfs CoW
 sudo mkdir -p /var/lib/libvirt/images && sudo chattr +C /var/lib/libvirt/images
-
-# 登录 GitHub CLI
-gh auth login
 ```
 
 ### SSH/GPG
 
-```fish
+```bash
 # SSH
 ls -l ~/.ssh/id_ed25519
 ssh-keygen -lf ~/.ssh/id_ed25519
@@ -95,7 +92,7 @@ sq pki link list
 
 ### 安全启动
 
-```fish
+```bash
 # 1. 恢复 nixos.boot-secure 并写入引导
 sed -i 's|nixos.boot-systemd|nixos.boot-secure|' modules/hosts/handsonic/default.nix
 make boot

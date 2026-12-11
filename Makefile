@@ -16,7 +16,7 @@ fmt:
 	nix fmt
 
 update:
-	nix flake update --access-tokens "github.com=$$(gh auth token)"
+	nix flake update
 	git add flake.lock
 	git commit -m "Update"
 

@@ -306,7 +306,7 @@ in
         enable = true;
         tunMode = true;
         processesInfo = true;
-        webui = pkgs.zashboard;
+        webui = pkgs.metacubexd;
         configFile = config.sops.templates."mihomo.yaml".path;
       };
 

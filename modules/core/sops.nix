@@ -34,6 +34,12 @@ in
             mode = "0600";
             path = "${homeDirectory}/.ssh/id_ed25519";
           };
+
+          gpg_private_key = {
+            owner = user;
+            group = "users";
+            mode = "0400";
+          };
         };
 
         templates."nix-access-tokens.conf" = {

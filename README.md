@@ -34,11 +34,17 @@ ls -l /mnt/persist/var/lib/sops-nix/key.txt
 
 # 安装系统
 nixos-install \
+  --no-root-passwd \
   --option extra-substituters "https://mirrors.cernet.edu.cn/nix-channels/store https://cache.numtide.com https://cache.bingshan.org https://nix-community.cachix.org https://cache.nixos-cuda.org https://nyx-cache.chaotic.cx/" \
   --option extra-trusted-public-keys "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g= cache.bingshan.org-1:HqcG/vJ7jeSLU48jV4yg8Ot+rUPP2v0vIAAnDEqVSvk= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M= nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=" \
   --show-trace \
   --root /mnt \
   --flake .#handsonic
+
+# 保留配置仓库到持久化数据目录
+mkdir -p /mnt/data/Project
+cp -a . /mnt/data/Project/my-nix
+chown -R 1000:100 /mnt/data/Project
 
 reboot
 ```
@@ -47,14 +53,16 @@ reboot
 
 ```bash
 vgchange -ay system && cryptsetup open /dev/system/root luksroot
-nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode mount --flake .#default
+nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode mount --flake github:Hobr/my-nix#default
 ```
 
 ## 安装后
 
 ### 检查与初始化
 
-```bash
+先在 Clash Verge 里导入订阅
+
+```fish
 # 检查
 systemctl --failed
 findmnt / /boot /nix /home /persist /data /.swapvol
@@ -62,32 +70,25 @@ swapon --show
 ls -ld /data
 
 # 虚拟机镜像目录禁用 Btrfs CoW
-sudo chattr +C /var/lib/libvirt/images
+sudo mkdir -p /var/lib/libvirt/images && sudo chattr +C /var/lib/libvirt/images
+
+# 登录 GitHub CLI
+gh auth login
 ```
 
 ### SSH/GPG
 
-```bash
+```fish
 # SSH
-mkdir -p ~/.ssh
-cp id_ed25519 id_ed25519.pub ~/.ssh/
-
-chmod 700 ~/.ssh
-chmod 600 ~/.ssh/id_ed25519
-chmod 644 ~/.ssh/id_ed25519.pub
-
-# 验证 SSH 是否可用
+ls -l ~/.ssh/id_ed25519
 ssh-keygen -lf ~/.ssh/id_ed25519
 ssh -T git@github.com
 
-## GPG
-FPR="24A9180E31ABCBE8B8F1CDC3FA76BF63A9A6F0EC"
-
-# 导入私钥
-sq key import gpg/secret-key.pgp
+# GPG (Sequoia)
+sq key import /run/secrets/gpg_private_key
 
 # 标记完全信任密钥
-sq pki link authorize --unconstrained --cert "$FPR" --all
+sq pki link authorize --unconstrained --cert "24A9180E31ABCBE8B8F1CDC3FA76BF63A9A6F0EC" --all
 
 # 验证
 sq key list
@@ -96,7 +97,7 @@ sq pki link list
 
 ### 安全启动
 
-```bash
+```fish
 # 1. 恢复 nixos.boot-secure 并写入引导
 sed -i 's|nixos.boot-systemd|nixos.boot-secure|' modules/hosts/handsonic/default.nix
 make boot

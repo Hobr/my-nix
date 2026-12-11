@@ -1,11 +1,13 @@
 { inputs, lib, ... }:
 {
   flake.modules.nixos.nix =
+    { pkgs, ... }:
     let
       flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
     in
     {
       nix = {
+        package = pkgs.lixPackageSets.stable.lix;
         registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
         channel.enable = false;
         optimise = {

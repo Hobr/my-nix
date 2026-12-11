@@ -20,7 +20,7 @@ in
     };
   };
 
-  flake.modules.nixos.disk-tools = {
+  flake.modules.nixos.disk-tools = { pkgs, ... }: {
     # SSD Trim
     services.fstrim = {
       enable = true;
@@ -33,6 +33,11 @@ in
       fileSystems = [ "/nix" ];
       interval = "weekly";
     };
+
+    environment.systemPackages = with pkgs; [
+      compsize
+      btdu
+    ];
 
     # SMART
     services.smartd = {

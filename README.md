@@ -1,7 +1,5 @@
 # My NixOS
 
-个人的**NixOS**配置, 日常生活使用, 更新频率较高
-
 ## 安装
 
 修改内容:
@@ -68,16 +66,6 @@ reboot
 ## 后续
 
 ```bash
-# SUPER+M
-# TTY
-nmcli
-rm ~/.config/hypr/hypyland.conf
-
-# 切换配置
-nix-shell -p git
-make switch
-reboot
-
 # 安全启动
 # 恢复 modules/hosts/handsonic/default.nix 中的 nixos.boot-secure（替换 nixos.boot-systemd）
 sudo bootctl status
@@ -98,26 +86,12 @@ sudo systemd-cryptenroll \
   --wipe-slot=tpm2 \
   /dev/nvme0n1
 
-# Fwupd
-sudo fwupdmgr refresh
-sudo fwupdmgr get-updates
-sudo fwupdmgr update
-
-# SSH
-ssh-keygen -t rsa -C "mail@hobr.site"
-## 或者
-cp xxx/id_rsa.pub ~/.ssh
-cp xxx/id_rsa ~/.ssh
-chmod 700 ~/.ssh/id_rsa
-chmod 700 ~/.ssh/id_rsa.pub
-ssh git@github.com
-
-# GPG
-gpg --list-secret-keys
-gpg --import secret-full-key.asc
-gpg --import public-key.asc
-
 # 重新TPM
 sudo cryptsetup luksKillSlot /dev/nvme0n1 1
 sudo cryptsetup token remove /dev/nvme0n1 --token-id 0
+
+# Fwupd
+sudo fwupdmgr refresh --force
+sudo fwupdmgr get-updates
+sudo fwupdmgr update
 ```

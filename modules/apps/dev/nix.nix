@@ -4,6 +4,8 @@
     {
       home.packages = with pkgs; [
         nixfmt
+        nix-tree
+        nvd
         nixpkgs-review
         nixpkgs-vet
         nix-init

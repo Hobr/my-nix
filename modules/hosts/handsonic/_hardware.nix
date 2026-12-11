@@ -6,6 +6,9 @@
   # CPU微码
   hardware.cpu.intel.updateMicrocode = config.hardware.enableRedistributableFirmware;
 
+  # Intel 温控
+  services.thermald.enable = true;
+
   # 雷电
   services.hardware.bolt.enable = true;
 

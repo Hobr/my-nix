@@ -7,6 +7,9 @@
         # 版本
         kernelPackages = pkgs.linuxPackages_cachyos-bore;
 
+        # /tmp 独立 tmpfs
+        tmp.useTmpfs = true;
+
         # 内核参数
         kernelParams = [ "systemd.gpt_auto=0" ];
         kernelModules = [ "tcp_bbr" ];

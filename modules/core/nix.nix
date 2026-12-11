@@ -8,7 +8,10 @@
       nix = {
         registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
         channel.enable = false;
-        optimise.automatic = true;
+        optimise = {
+          automatic = true;
+          dates = [ "*-*-01/3 03:45:00" ];
+        };
 
         settings = {
           connect-timeout = 5;
@@ -56,6 +59,10 @@
       services.angrr = {
         enable = true;
         period = "3d";
+        timer = {
+          enable = true;
+          dates = "*-*-01/3 02:45:00";
+        };
       };
 
       # 文档

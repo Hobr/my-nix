@@ -22,6 +22,7 @@ in
       nixos.persist
       nixos.sops
       nixos.nvidia
+      nixos.gaming
       nixos.docker
       nixos.virt
       nixos.proxy

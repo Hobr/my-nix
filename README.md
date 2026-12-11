@@ -60,8 +60,6 @@ nix --experimental-features "nix-command flakes" run github:nix-community/disko/
 
 ### 检查与初始化
 
-先在 Clash Verge 里导入订阅
-
 ```fish
 # 检查
 systemctl --failed

@@ -19,7 +19,6 @@ in
         enable = true;
 
         shellAbbrs = {
-          pr = "proxychains4";
           rm = "trash-put";
           cat = "bat";
           v = "vim";

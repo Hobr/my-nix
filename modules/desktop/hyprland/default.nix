@@ -108,9 +108,6 @@ in
           export XDG_SESSION_TYPE=wayland
           export SDL_VIDEODRIVER=wayland
           export MOZ_ENABLE_WAYLAND=1
-
-          # Clash Verge
-          export WEBKIT_DISABLE_DMABUF_RENDERER=1
         '';
 
         wayland.windowManager.hyprland = {

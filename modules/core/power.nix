@@ -41,6 +41,9 @@
           RESTORE_DEVICE_STATE_ON_STARTUP = 1;
           WIFI_PWR_ON_AC = "off";
           WIFI_PWR_ON_BAT = "on";
+
+          # USB
+          USB_EXCLUDE_BTUSB = 1;
         };
       };
 

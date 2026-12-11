@@ -70,4 +70,7 @@ in
 
   # 交换
   swapDevices = [ { device = "/dev/mapper/system-swap"; } ];
+
+  # nh 默认 flake 路径
+  programs.nh.flake = "/mnt/data/Project/my-nix";
 }

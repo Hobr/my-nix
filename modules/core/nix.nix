@@ -8,6 +8,7 @@
       nix = {
         registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
         channel.enable = false;
+        optimise.automatic = true;
 
         settings = {
           connect-timeout = 5;

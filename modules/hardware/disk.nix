@@ -38,6 +38,12 @@ in
       interval = "weekly";
     };
 
+    # SMART
+    services.smartd = {
+      enable = true;
+      autodetect = true;
+    };
+
     # GVFS
     services.gvfs.enable = true;
     services.tumbler.enable = true;

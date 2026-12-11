@@ -17,20 +17,20 @@ ls -la /dev/disk/by-id/ | grep nvme
 
 sed -i 's|(import ./_filesystem.nix { inherit uid; })|nixos.disko-btrfs-luks|; s|nixos.boot-secure|nixos.boot-systemd|' modules/hosts/handsonic/default.nix
 
-# 使用 disko 自动分区, 创建 LVM + LUKS + Btrfs 子卷 (含 16G swapfile) 并挂载到 /mnt
+# disko
 nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
   --mode destroy,format,mount \
   --flake .#default
 
-# 恢复 sops 解密所需的 SSH Host Key (用于开机解密用户密码等密钥)
-mkdir -p /mnt/persist/etc/ssh
-cp /path/to/backup/ssh_host_ed25519_key /mnt/persist/etc/ssh/
-chmod 600 /mnt/persist/etc/ssh/ssh_host_ed25519_key
+# 恢复 age keyfile
+install -d -m 700 /mnt/persist/var/lib/sops-nix
+cp /path/to/backup/key.txt /mnt/persist/var/lib/sops-nix/key.txt
+chmod 600 /mnt/persist/var/lib/sops-nix/key.txt
 
 # 安装前检查分区挂载与密钥权限
 lsblk
 findmnt -R /mnt
-ls -l /mnt/persist/etc/ssh/ssh_host_ed25519_key
+ls -l /mnt/persist/var/lib/sops-nix/key.txt
 
 # 安装系统
 nixos-install \
@@ -152,10 +152,14 @@ sops secrets/handsonic.yaml
 # 生成用户密码哈希 (用于填入 secrets/handsonic.yaml 的 user_password)
 nix-shell -p mkpasswd --run "mkpasswd -m sha-512"
 
-# 更换主机 SSH Host Key 或新增主机后:
-# 1. 导出新的 age 公钥并更新到 .sops.yaml
-ssh-to-age < /persist/etc/ssh/ssh_host_ed25519_key.pub
-# 2. 按新的 .sops.yaml 重新加密密钥文件
+# 生成或更换专用 age keyfile (新机或首次切换):
+# 1. 生成密钥文件并妥善备份内容
+sudo install -d -m 700 /persist/var/lib/sops-nix
+nix-shell -p age --run "age-keygen" | sudo tee /persist/var/lib/sops-nix/key.txt >/dev/null
+sudo chmod 600 /persist/var/lib/sops-nix/key.txt
+# 2. 导出对应的 age 公钥并更新到 .sops.yaml
+sudo cat /persist/var/lib/sops-nix/key.txt | nix-shell -p age --run "age-keygen -y"
+# 3. 按新的 .sops.yaml 重新加密密钥文件
 sops updatekeys secrets/common.yaml
 sops updatekeys secrets/handsonic.yaml
 ```

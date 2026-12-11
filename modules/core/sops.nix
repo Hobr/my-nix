@@ -15,7 +15,10 @@ in
 
       sops = {
         defaultSopsFile = self + "/secrets/common.yaml";
-        age.sshKeyPaths = [ "/persist/etc/ssh/ssh_host_ed25519_key" ];
+        age = {
+          keyFile = "/persist/var/lib/sops-nix/key.txt";
+          sshKeyPaths = [ ];
+        };
         gnupg.sshKeyPaths = [ ];
 
         secrets = {

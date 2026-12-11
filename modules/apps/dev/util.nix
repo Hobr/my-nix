@@ -20,7 +20,6 @@
         reqable
         proxypin
 
-        ventoy-full-gtk
         rclone
       ];
     };

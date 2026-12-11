@@ -5,7 +5,6 @@ let
     allowBroken = true;
     permittedInsecurePackages = [
       "firefox-esr-140-bin-unwrapped-140.17.0esr"
-      "ventoy-gtk3-1.1.18"
     ];
   };
 

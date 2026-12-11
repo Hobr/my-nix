@@ -7,6 +7,7 @@
         powerOnBoot = false;
         settings.General = {
           Experimental = true;
+          KernelExperimental = true;
           FastConnectable = true;
         };
       };

@@ -16,8 +16,6 @@
         "ntfs"
         "vfat"
         "ext4"
-        "fat"
-        "tmpfs"
       ];
 
       environment.persistence."/persist".directories = [

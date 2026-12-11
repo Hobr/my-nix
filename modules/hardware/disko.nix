@@ -1,5 +1,12 @@
-{ inputs, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 let
+  inherit (config.meta) user;
+
   btrfsOpts = [
     "defaults"
     "ssd"
@@ -11,29 +18,43 @@ let
 
   btrfsLuksLayout = {
     disko.devices = {
-      disk.main = {
-        type = "disk";
-        device = lib.mkDefault "/dev/nvme0n1";
-        content = {
-          type = "gpt";
-          partitions = {
-            boot = {
-              size = "1G";
-              type = "EF00";
-              content = {
-                type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot";
-                mountOptions = [ "umask=0077" ];
+      disk = {
+        main = {
+          type = "disk";
+          device = lib.mkDefault "/dev/disk/by-id/nvme-SAMSUNG_MZVLQ512HALU-00000_S4Y4NX0R766083";
+          content = {
+            type = "gpt";
+            partitions = {
+              boot = {
+                size = "1G";
+                type = "EF00";
+                content = {
+                  type = "filesystem";
+                  format = "vfat";
+                  mountpoint = "/boot";
+                  mountOptions = [ "umask=0077" ];
+                };
+              };
+
+              lvm = {
+                size = "100%";
+                content = {
+                  type = "lvm_pv";
+                  vg = "system";
+                };
               };
             };
+          };
+        };
 
-            luks = {
-              size = "100%";
-              content = {
-                type = "luks";
-                name = "luksroot";
-                settings.allowDiscards = true;
+        extra = {
+          type = "disk";
+          device = lib.mkDefault "/dev/disk/by-id/nvme-Samsung_SSD_980_1TB_S649NL0TC89379F";
+          content = {
+            type = "gpt";
+            partitions = {
+              lvm = {
+                size = "100%";
                 content = {
                   type = "lvm_pv";
                   vg = "system";
@@ -46,17 +67,12 @@ let
 
       lvm_vg.system = {
         type = "lvm_vg";
-        lvs = {
-          swap = {
-            size = "16G";
-            content = {
-              type = "swap";
-              discardPolicy = "both";
-            };
-          };
-
-          root = {
-            size = "100%FREE";
+        lvs.root = {
+          size = "100%FREE";
+          content = {
+            type = "luks";
+            name = "luksroot";
+            settings.allowDiscards = true;
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
@@ -75,6 +91,17 @@ let
                 "@persist" = {
                   mountpoint = "/persist";
                   mountOptions = btrfsOpts;
+                };
+
+                "@data" = {
+                  mountpoint = "/data";
+                  mountOptions = btrfsOpts;
+                };
+
+                "@swap" = {
+                  mountpoint = "/.swapvol";
+                  mountOptions = [ "noatime" ];
+                  swap.swapfile.size = "32G";
                 };
               };
             };
@@ -110,6 +137,7 @@ in
       ];
 
       fileSystems."/persist".neededForBoot = true;
+      systemd.tmpfiles.rules = [ "d /data 0755 ${user} users -" ];
     };
   };
 }

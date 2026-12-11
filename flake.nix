@@ -1,13 +1,15 @@
 {
   nixConfig = {
     extra-substituters = [
-      "https://mirrors.cernet.edu.cn/nix-channels/store"
+      "https://mirror.sjtu.edu.cn/nix-channels/store"
+
       "https://cache.numtide.com"
       "https://cache.bingshan.org"
       "https://nix-community.cachix.org"
       "https://cache.nixos-cuda.org"
       "https://nyx-cache.chaotic.cx/"
     ];
+
     extra-trusted-public-keys = [
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "cache.bingshan.org-1:HqcG/vJ7jeSLU48jV4yg8Ot+rUPP2v0vIAAnDEqVSvk="

@@ -1,4 +1,22 @@
 {
+  nixConfig = {
+    extra-substituters = [
+      "https://mirrors.cernet.edu.cn/nix-channels/store"
+      "https://cache.numtide.com"
+      "https://cache.bingshan.org"
+      "https://nix-community.cachix.org"
+      "https://cache.nixos-cuda.org"
+      "https://nyx-cache.chaotic.cx/"
+    ];
+    extra-trusted-public-keys = [
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "cache.bingshan.org-1:HqcG/vJ7jeSLU48jV4yg8Ot+rUPP2v0vIAAnDEqVSvk="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+    ];
+  };
+
   inputs = {
     # 软件源
     ## 官方
@@ -15,7 +33,11 @@
 
     # 环境
     ## Rootless
-    impermanence.url = "github:nix-community/impermanence";
+    impermanence = {
+      url = "github:nix-community/impermanence";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     ## 安全启动
     lanzaboote.url = "github:nix-community/lanzaboote";
     ## 用户
@@ -60,7 +82,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ## 字体
-    chinese-fonts-overlay.url = "github:brsvh/chinese-fonts-overlay/main";
+    chinese-fonts-overlay = {
+      url = "github:brsvh/chinese-fonts-overlay/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

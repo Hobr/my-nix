@@ -10,7 +10,7 @@ in
         enable = true;
         enableOnBoot = true;
         autoPrune.enable = true;
-        storageDriver = "btrfs";
+        storageDriver = "overlay2";
         daemon.settings = {
           experimental = true;
           live-restore = true;

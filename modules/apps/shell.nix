@@ -27,11 +27,15 @@ in
         interactiveShellInit = ''
           set -g fish_greeting
 
-          if test -r /run/secrets/github_token
-            set -gx GH_TOKEN (string trim < /run/secrets/github_token)
-            set -gx GITHUB_TOKEN $GH_TOKEN
-          else if type -q gh; and gh auth status >/dev/null 2>&1
-            set -gx GH_TOKEN (gh auth token)
+          if not set -q GH_TOKEN
+            if test -r /run/secrets/github_token
+              set -gx GH_TOKEN (string trim < /run/secrets/github_token)
+            else if type -q gh; and gh auth status >/dev/null 2>&1
+              set -gx GH_TOKEN (gh auth token)
+            end
+          end
+
+          if set -q GH_TOKEN; and test -n "$GH_TOKEN"
             set -gx GITHUB_TOKEN $GH_TOKEN
             set -gx NIX_CONFIG "access-tokens = github.com=$GH_TOKEN"
           end

@@ -3,23 +3,30 @@ let
   inherit (config.meta) user;
 in
 {
-  flake.modules.nixos.noctalia = {
-    xdg.sounds.enable = true;
+  flake.modules.nixos.noctalia =
+    { pkgs, ... }:
+    {
+      xdg.sounds.enable = true;
 
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      passwordlessSyncUsers = [ user ];
+      xdg.portal = {
+        extraPortals = [ pkgs.luciole ];
+        config.common."org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
+      };
+
+      services.displayManager.noctalia-greeter = {
+        enable = true;
+        passwordlessSyncUsers = [ user ];
+      };
+
+      environment.persistence."/persist".directories = [
+        {
+          directory = "/var/lib/noctalia-greeter";
+          user = "greeter";
+          group = "greeter";
+          mode = "0750";
+        }
+      ];
     };
-
-    environment.persistence."/persist".directories = [
-      {
-        directory = "/var/lib/noctalia-greeter";
-        user = "greeter";
-        group = "greeter";
-        mode = "0750";
-      }
-    ];
-  };
 
   flake.modules.homeManager.noctalia = {
     programs.noctalia = {

@@ -31,7 +31,7 @@
             "x-scheme-handler/unknown" = "google-chrome.desktop";
 
             "application/pdf" = "emacsclient.desktop";
-            "inode/directory" = "org.gnome.Nautilus.desktop";
+            "inode/directory" = "dev.noctalia.luciole.desktop";
 
             "image/png" = "org.gnome.Loupe.desktop";
             "image/jpeg" = "org.gnome.Loupe.desktop";

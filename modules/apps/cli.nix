@@ -94,20 +94,13 @@
         ];
       };
 
-    file =
-      { pkgs, ... }:
-      {
-        # 终端
-        programs.yazi = {
-          enable = true;
-          enableFishIntegration = true;
-        };
-
-        # 图形
-        home.packages = with pkgs; [
-          nautilus
-        ];
+    file = {
+      # 终端
+      programs.yazi = {
+        enable = true;
+        enableFishIntegration = true;
       };
+    };
 
     gnu =
       { pkgs, ... }:

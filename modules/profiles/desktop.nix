@@ -9,7 +9,8 @@ in
       nixos.audio
       nixos.bluetooth
       nixos.stylix
-      nixos.hyprland
+      # nixos.hyprland
+      nixos.mango
       nixos.noctalia
       nixos.media-video
       nixos.sync

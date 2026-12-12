@@ -83,6 +83,11 @@
     };
 
     # 桌面
+    ## 窗口管理器
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ## 主题
     stylix = {
       url = "github:danth/stylix";

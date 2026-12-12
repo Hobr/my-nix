@@ -220,10 +220,12 @@ in
 
             # 触控板手势
             gesturebind = [
-              "none,left,3,viewtoright,0"
-              "none,right,3,viewtoleft,0"
+              "none,left,3,focusdir,left"
+              "none,right,3,focusdir,right"
               "none,up,3,enterworkspaceoverview"
               "none,down,3,leaveworkspaceoverview"
+              "none,left,4,viewtoright,0"
+              "none,right,4,viewtoleft,0"
             ];
           };
         };

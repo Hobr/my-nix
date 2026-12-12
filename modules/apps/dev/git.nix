@@ -31,7 +31,7 @@ in
           # 信任所有目录
           safe.directory = "*";
 
-          core.editor = "nano";
+          core.editor = "micro";
           credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
           pull.rebase = true;
           branch.autosetuprebase = "always";

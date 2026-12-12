@@ -27,7 +27,6 @@
       };
 
       home.packages = with pkgs; [
-        nano
         poppler-utils
 
         python3

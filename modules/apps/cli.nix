@@ -68,6 +68,9 @@
           enableFishIntegration = true;
         };
 
+        # Micro
+        programs.micro.enable = true;
+
         home.packages = with pkgs; [
           bpftools_full
           manix

@@ -41,7 +41,6 @@ in
 
     # Git
     eamodio.gitlens
-    donjayamanne.githistory
 
     # Rust
     rust-lang.rust-analyzer
@@ -54,7 +53,6 @@ in
     # Python
     ms-python.vscode-pylance
     ms-python.python
-    ms-python.isort
     ms-python.debugpy
     charliermarsh.ruff
 
@@ -96,7 +94,6 @@ in
 
     # Nix
     jnoortheen.nix-ide
-    arrterian.nix-env-selector
     mkhl.direnv
 
     # Kotlin

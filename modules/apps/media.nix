@@ -20,12 +20,8 @@
         # MPD歌词
         services.mpd-mpris.enable = true;
 
-        # ncmpcpp
-        programs.ncmpcpp = {
-          enable = true;
-          bindings = [ ];
-          settings = { };
-        };
+        # rmpc
+        programs.rmpc.enable = true;
 
         home.packages = with pkgs; [
           # 音乐播放器

@@ -18,9 +18,6 @@
         # Zoxide(cd)
         programs.zoxide.enable = true;
 
-        # Broot(tree)
-        programs.broot.enable = true;
-
         # eza(ls)
         programs.eza = {
           enable = true;
@@ -47,14 +44,13 @@
           enable = true;
           historyWidget.command = "";
         };
+        programs.fd.enable = true;
 
         # less
         programs.less.enable = true;
 
         # Fastfetch
         programs.fastfetch.enable = true;
-
-        programs.info.enable = true;
 
         # Tealdeer (tldr)
         programs.tealdeer = {
@@ -68,27 +64,28 @@
           enableFishIntegration = true;
         };
 
+        # Nixpkgs 模糊搜索
+        programs.nix-search-tv = {
+          enable = true;
+          enableTelevisionIntegration = true;
+        };
+
         # Micro
         programs.micro.enable = true;
 
         home.packages = with pkgs; [
-          bpftools_full
-          manix
-
           brightnessctl
           trashy
 
           sd
-          dialog
+          gum
+          dust
 
           ouch
           _7zz
-          zip
-          unzip
-          rar
 
           openssl
-          inetutils
+          doggo
           xh
           hyperfine
           just

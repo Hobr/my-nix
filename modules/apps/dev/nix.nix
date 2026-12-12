@@ -5,12 +5,12 @@
       home.packages = with pkgs; [
         nixfmt
         nix-tree
-        nvd
+        dix
         nixpkgs-review
         nixpkgs-vet
         nix-init
         nix-update
-        nix-prefetch-github
+        nurl
       ];
     };
 }

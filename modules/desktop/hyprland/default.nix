@@ -244,7 +244,6 @@ in
           };
         };
 
-
         # Polkit
         services.hyprpolkitagent.enable = true;
 

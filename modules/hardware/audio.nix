@@ -42,6 +42,9 @@ in
       # Playctl
       services.playerctld.enable = true;
 
+      # 音效与麦克风降噪
+      services.easyeffects.enable = true;
+
       home.packages = with pkgs; [
         playerctl
         # GStreamer

@@ -29,13 +29,25 @@
         programs.dircolors.enable = true;
 
         # Ripgrep(grep)
-        programs.ripgrep.enable = true;
+        programs.ripgrep = {
+          enable = true;
+          arguments = [
+            "--smart-case"
+            "--hidden"
+            "--glob=!.git/*"
+            "--max-columns=150"
+            "--max-columns-preview"
+          ];
+        };
 
         # Btop(top)
         programs.btop = {
           enable = true;
           settings = {
             update_ms = 500;
+            shown_boxes = "cpu mem net proc gpu0";
+            proc_tree = true;
+            rounded_corners = true;
           };
         };
 
@@ -44,13 +56,41 @@
           enable = true;
           historyWidget.command = "";
         };
-        programs.fd.enable = true;
+        programs.fd = {
+          enable = true;
+          hidden = true;
+          ignores = [
+            ".git/"
+            ".direnv/"
+            "node_modules/"
+          ];
+        };
 
         # less
         programs.less.enable = true;
 
         # Fastfetch
-        programs.fastfetch.enable = true;
+        programs.fastfetch = {
+          enable = true;
+          settings = {
+            modules = [
+              "title"
+              "separator"
+              "os"
+              "kernel"
+              "uptime"
+              "wm"
+              "shell"
+              "terminal"
+              "cpu"
+              "gpu"
+              "memory"
+              "disk"
+              "break"
+              "colors"
+            ];
+          };
+        };
 
         # Tealdeer (tldr)
         programs.tealdeer = {
@@ -71,7 +111,18 @@
         };
 
         # Micro
-        programs.micro.enable = true;
+        programs.micro = {
+          enable = true;
+          settings = {
+            clipboard = "external";
+            autosu = true;
+            softwrap = true;
+            tabstospaces = true;
+            tabsize = 2;
+            rmtrailingws = true;
+            eofnewline = true;
+          };
+        };
 
         home.packages = with pkgs; [
           brightnessctl
@@ -98,6 +149,58 @@
       programs.yazi = {
         enable = true;
         enableFishIntegration = true;
+        shellWrapperName = "y";
+        settings = {
+          mgr = {
+            ratio = [
+              1
+              3
+              4
+            ];
+            sort_by = "natural";
+            sort_dir_first = true;
+            linemode = "size";
+            show_hidden = false;
+            show_symlink = true;
+          };
+          preview = {
+            max_width = 1600;
+            max_height = 1200;
+          };
+          opener = {
+            edit = [
+              {
+                run = ''micro "$@"'';
+                block = true;
+                for = "unix";
+              }
+            ];
+            play = [
+              {
+                run = ''mpv "$@"'';
+                orphan = true;
+                for = "unix";
+              }
+            ];
+            image = [
+              {
+                run = ''loupe "$@"'';
+                orphan = true;
+                for = "unix";
+              }
+            ];
+          };
+          open.prepend_rules = [
+            {
+              mime = "image/*";
+              use = "image";
+            }
+            {
+              mime = "{audio,video}/*";
+              use = "play";
+            }
+          ];
+        };
       };
     };
 

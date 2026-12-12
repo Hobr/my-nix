@@ -43,7 +43,13 @@ in
         };
 
         "*" = {
-          addKeysToAgent = "yes";
+          AddKeysToAgent = "yes";
+          ControlMaster = "auto";
+          ControlPath = "~/.ssh/cm-%C";
+          ControlPersist = "10m";
+          ServerAliveInterval = 60;
+          ServerAliveCountMax = 3;
+          Compression = "yes";
         };
       };
     };

@@ -88,6 +88,23 @@ in
         };
       };
 
+      # Jujutsu
+      programs.jujutsu = {
+        enable = true;
+        settings = {
+          user = {
+            inherit (git) name email;
+          };
+        };
+      };
+
+      # Difftastic (jj)
+      programs.difftastic = {
+        enable = true;
+        git.enable = false;
+        jujutsu.enable = true;
+      };
+
       home.packages = with pkgs; [
         gh
         git-xet

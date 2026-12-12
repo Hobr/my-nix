@@ -57,6 +57,7 @@ in
       LIBVA_DRIVER_NAME = "nvidia";
       NVD_BACKEND = "direct";
       ELECTRON_OZONE_PLATFORM_HINT = "auto";
+      GSK_RENDERER = "ngl";
     };
   };
 }

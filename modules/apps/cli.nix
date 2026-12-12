@@ -76,13 +76,13 @@
           manix
 
           brightnessctl
-          trash-cli
+          trashy
 
           sd
           dialog
 
           ouch
-          p7zip
+          _7zz
           zip
           unzip
           rar

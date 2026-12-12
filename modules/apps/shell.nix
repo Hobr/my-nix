@@ -19,7 +19,7 @@ in
         enable = true;
 
         shellAbbrs = {
-          rm = "trash-put";
+          rm = "trash put";
           cat = "bat";
           v = "vim";
         };

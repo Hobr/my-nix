@@ -75,6 +75,13 @@ in
     # 用户
     "/home" = mkBtrfs "@home";
 
+    # btrbk
+    "/btrfs" = {
+      device = "/dev/mapper/system-root";
+      fsType = "btrfs";
+      options = btrfsOpts ++ [ "subvolid=5" ];
+    };
+
     # Windows 分区
     "/mnt/windows" = mkNtfs "48EE4C37EE4C2014";
     "/mnt/data" = mkNtfs "5A9C7E8B6EE23C3F";

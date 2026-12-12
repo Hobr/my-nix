@@ -84,6 +84,8 @@ let
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
+              mountpoint = "/btrfs";
+              mountOptions = btrfsOpts ++ [ "subvolid=5" ];
 
               subvolumes = {
                 "@nix" = {
@@ -105,6 +107,8 @@ let
                   mountpoint = "/data";
                   mountOptions = btrfsOpts;
                 };
+
+                "@snapshots" = { };
 
                 "@swap" = {
                   mountpoint = "/.swapvol";
@@ -149,6 +153,7 @@ in
         "x-systemd.idle-timeout=60"
       ];
       systemd.tmpfiles.rules = [ "d /data 0755 ${user} users -" ];
+      services.btrbk.instances.btrbk.settings.volume."/btrfs".subvolume."@data" = { };
     };
   };
 }

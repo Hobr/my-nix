@@ -34,6 +34,33 @@ in
       interval = "weekly";
     };
 
+    # Btrfs 自动快照 (btrbk)
+    systemd.tmpfiles.rules = [
+      "v /btrfs/@snapshots 0750 root btrbk -"
+    ];
+
+    services.btrbk = {
+      ioSchedulingClass = "idle";
+      niceness = 19;
+
+      instances.btrbk = {
+        onCalendar = "0/6:00";
+        settings = {
+          timestamp_format = "long";
+          snapshot_preserve_min = "24h";
+          snapshot_preserve = "24h";
+          snapshot_dir = "@snapshots";
+
+          volume."/btrfs" = {
+            subvolume = {
+              "@home" = { };
+              "@persist" = { };
+            };
+          };
+        };
+      };
+    };
+
     environment.systemPackages = with pkgs; [
       compsize
       btdu

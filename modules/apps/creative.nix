@@ -43,27 +43,5 @@
           upscayl-ncnn
         ];
       };
-
-    pro-electron =
-      { pkgs, ... }:
-      {
-        home.packages = with pkgs; [
-          # 电路设计
-          librepcb
-          klayout
-          circt
-          # 仿真
-          yosys
-          qucs-s
-          # 模拟器
-          qtrvsim
-          # Verilog
-          verilog
-          verilator
-          verible
-          # 波形
-          gtkwave
-        ];
-      };
   };
 }

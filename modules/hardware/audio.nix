@@ -32,15 +32,9 @@ in
   flake.modules.homeManager.audio =
     { pkgs, ... }:
     {
-      # Playctl
-      services.playerctld.enable = true;
-
-      # 音效与麦克风降噪
-      services.easyeffects.enable = true;
-
       home.packages = with pkgs; [
         playerctl
-        # GStreamer
+
         gst_all_1.gstreamer
         gst_all_1.gst-libav
         gst_all_1.gst-plugins-base

@@ -8,7 +8,7 @@ in
     {
       virtualisation.docker = {
         enable = true;
-        enableOnBoot = true;
+        enableOnBoot = false;
         autoPrune.enable = true;
         storageDriver = "overlay2";
         daemon.settings = {

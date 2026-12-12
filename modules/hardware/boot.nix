@@ -17,7 +17,7 @@ in
       boot.loader = {
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = true;
-        timeout = 3;
+        timeout = 1;
       };
     };
 
@@ -30,7 +30,7 @@ in
 
         boot.loader = {
           efi.canTouchEfiVariables = true;
-          timeout = 3;
+          timeout = 1;
           systemd-boot.enable = lib.mkForce false;
         };
 

@@ -65,9 +65,6 @@ systemctl --failed
 findmnt / /boot /nix /home /persist /data /.swapvol
 swapon --show
 ls -ld /data
-
-# 虚拟机镜像目录禁用 Btrfs CoW
-sudo mkdir -p /var/lib/libvirt/images && sudo chattr +C /var/lib/libvirt/images
 ```
 
 ### SSH/GPG

@@ -3,38 +3,31 @@ let
   inherit (config.meta) user;
 in
 {
-  flake.modules.nixos.audio =
-    { pkgs, ... }:
-    {
-      services.pulseaudio.enable = false;
+  flake.modules.nixos.audio = {
+    services.pulseaudio.enable = false;
 
-      # Pipewire
-      services.pipewire = {
+    # Pipewire
+    services.pipewire = {
+      enable = true;
+
+      # 主音频服务器
+      audio.enable = true;
+      # 管理器
+      wireplumber.enable = true;
+      # 兼容
+      alsa = {
         enable = true;
-
-        # 主音频服务器
-        audio.enable = true;
-        # 管理器
-        wireplumber.enable = true;
-        # 兼容
-        alsa = {
-          enable = true;
-          support32Bit = true;
-        };
-        pulse.enable = true;
+        support32Bit = true;
       };
-
-      environment.systemPackages = with pkgs; [
-        pamixer
-        pavucontrol
-      ];
-
-      environment.persistence."/persist".directories = [
-        "/var/lib/alsa"
-      ];
-
-      home-manager.users.${user}.imports = [ config.flake.modules.homeManager.audio ];
+      pulse.enable = true;
     };
+
+    environment.persistence."/persist".directories = [
+      "/var/lib/alsa"
+    ];
+
+    home-manager.users.${user}.imports = [ config.flake.modules.homeManager.audio ];
+  };
 
   flake.modules.homeManager.audio =
     { pkgs, ... }:

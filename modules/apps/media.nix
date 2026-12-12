@@ -1,4 +1,12 @@
 {
+  flake.modules.nixos.media-video = {
+    # NVENC 录屏
+    programs.gpu-screen-recorder = {
+      enable = true;
+      gtk.enable = true;
+    };
+  };
+
   flake.modules.homeManager = {
     media-audio =
       { pkgs, ... }:
@@ -58,7 +66,7 @@
 
           config = {
             hwdec = "auto-safe";
-            vo = "gpu";
+            vo = "gpu-next";
             gpu-context = "wayland";
 
             force-window = true;

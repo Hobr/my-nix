@@ -20,6 +20,7 @@ in
 
       environment.systemPackages = with pkgs; [
         compose2nix
+        lazydocker
       ];
 
       users.users.${user}.extraGroups = [ "docker" ];

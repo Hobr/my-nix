@@ -21,12 +21,6 @@ in
   };
 
   flake.modules.nixos.disk-tools = { pkgs, ... }: {
-    # SSD Trim
-    services.fstrim = {
-      enable = true;
-      interval = "weekly";
-    };
-
     # Btrfs Scrub
     services.btrfs.autoScrub = {
       enable = true;

@@ -105,6 +105,9 @@ in
         jujutsu.enable = true;
       };
 
+      # Jujutsu TUI
+      programs.jjui.enable = true;
+
       home.packages = with pkgs; [
         gh
         git-xet

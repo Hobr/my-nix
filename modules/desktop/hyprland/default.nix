@@ -18,16 +18,12 @@ in
       # Greet
       services.greetd = {
         enable = true;
-        useTextGreeter = true;
         settings = {
           initial_session = {
             command = sessionCommand;
             inherit user;
           };
-          default_session = {
-            command = "${config.services.greetd.package}/bin/agreety --cmd ${lib.escapeShellArg sessionCommand}";
-            user = "greeter";
-          };
+          default_session.user = "greeter";
         };
       };
 

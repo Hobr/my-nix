@@ -1,7 +1,24 @@
-{ lib, ... }:
+{ config, lib, ... }:
+let
+  inherit (config.meta) user;
+in
 {
   flake.modules.nixos.noctalia = {
     xdg.sounds.enable = true;
+
+    services.displayManager.noctalia-greeter = {
+      enable = true;
+      passwordlessSyncUsers = [ user ];
+    };
+
+    environment.persistence."/persist".directories = [
+      {
+        directory = "/var/lib/noctalia-greeter";
+        user = "greeter";
+        group = "greeter";
+        mode = "0750";
+      }
+    ];
   };
 
   flake.modules.homeManager.noctalia = {
@@ -34,7 +51,6 @@
             "brightness"
             "battery"
             "volume"
-            "screenshot"
             "control-center"
             "session"
           ];
@@ -160,7 +176,7 @@
         shell = {
           settings_expand_all_groups = true;
           settings_window_translucent = true;
-          telemetry_enabled = true;
+          telemetry_enabled = false;
 
           launcher = {
             app_grid = true;

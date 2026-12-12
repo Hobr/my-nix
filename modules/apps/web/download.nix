@@ -8,7 +8,6 @@
       home.packages = with pkgs; [
         qbittorrent-enhanced
         wget
-        axel
       ];
     };
 }

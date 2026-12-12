@@ -5,7 +5,6 @@
       home.packages = with pkgs; [
         # 工具
         tokei
-        cloc
         gdbgui
         python3Packages.huggingface-hub
         python3Packages.hf-xet

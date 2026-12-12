@@ -4,7 +4,7 @@
     {
       home.packages = with pkgs; [
         # Office
-        libreoffice-stable
+        onlyoffice-desktopeditors
         # 文献
         zotero
         # 阅读

@@ -69,8 +69,6 @@
         };
 
         home.packages = with pkgs; [
-          screen
-          nitch
           bpftools_full
           manix
 
@@ -80,6 +78,7 @@
           sd
           dialog
 
+          ouch
           p7zip
           zip
           unzip

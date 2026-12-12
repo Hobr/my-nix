@@ -18,43 +18,6 @@
 
       home.sessionVariables = {
         BROWSER = "google-chrome";
-        MOZ_USE_XINPUT2 = "1";
-      };
-
-      # Firefox
-      programs.firefox = {
-        enable = false;
-        package = pkgs.firefox-bin;
-
-        languagePacks = [
-          "zh-CN"
-          "en-US"
-        ];
-
-        # https://mozilla.github.io/policy-templates/
-        policies = {
-          # Updates & Background Services
-          AppAutoUpdate = false;
-          BackgroundAppUpdate = false;
-
-          # Feature Disabling
-          DisableFirefoxStudies = true;
-          DisablePocket = true;
-
-          # UI and Behavior
-          DontCheckDefaultBrowser = true;
-          HardwareAcceleration = true;
-
-          FirefoxHome = {
-            Pocket = false;
-            Snippets = false;
-          };
-
-          UserMessaging = {
-            ExtensionRecommendations = false;
-            SkipOnboarding = true;
-          };
-        };
       };
     };
 }

@@ -10,7 +10,8 @@
       security.soteria.enable = true;
 
       # Sudo
-      security.sudo = {
+      security.sudo.enable = false;
+      security.sudo-rs = {
         enable = true;
         wheelNeedsPassword = false;
       };

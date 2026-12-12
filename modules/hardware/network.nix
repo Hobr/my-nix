@@ -22,6 +22,7 @@
       useDHCP = lib.mkDefault true;
 
       # 防火墙
+      nftables.enable = true;
       firewall = {
         enable = true;
         checkReversePath = "loose";

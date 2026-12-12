@@ -1,138 +1,207 @@
-;;; init.el --- Modern Emacs config for coding and Org-mode -*- lexical-binding: t; -*-
+;;; init.el --- Modern Emacs config with use-package -*- lexical-binding: t; -*-
 
-;; Custom 独立存放
-(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
-(when (file-exists-p custom-file)
-  (load custom-file 'noerror 'nomessage))
+(require 'use-package)
+(setq use-package-always-ensure nil)
 
-;; 备份与自动保存统一收进 ~/.cache/emacs/backups/, 不污染项目目录
-(let ((backup-dir (expand-file-name "emacs/backups/"
-                                    (or (getenv "XDG_CACHE_HOME") "~/.cache"))))
-  (make-directory backup-dir t)
-  (setq backup-directory-alist `(("." . ,backup-dir))
-        auto-save-file-name-transforms `((".*" ,backup-dir t))
-        create-lockfiles nil))
+;; 基础设置与内置交互体验 (标准 Emacs 键位)
+(use-package emacs
+  :custom
+  (use-short-answers t)
+  (ring-bell-function 'ignore)
+  (scroll-conservatively 101)
+  (scroll-margin 3)
+  (indent-tabs-mode nil)
+  (tab-width 2)
+  (which-key-idle-delay 0.4)
+  :hook
+  (prog-mode . display-line-numbers-mode)
+  :init
+  (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+  (when (file-exists-p custom-file)
+    (load custom-file 'noerror 'nomessage))
 
-;; 基础交互体验 (标准 Emacs 键位)
-(setq use-short-answers t
-      ring-bell-function 'ignore
-      scroll-conservatively 101
-      scroll-margin 3
-      indent-tabs-mode nil
-      tab-width 2)
+  ;; 备份与自动保存统一收进 ~/.cache/emacs/backups/, 不污染项目目录
+  (let ((backup-dir (expand-file-name "emacs/backups/"
+                                      (or (getenv "XDG_CACHE_HOME") "~/.cache"))))
+    (make-directory backup-dir t)
+    (setq backup-directory-alist `(("." . ,backup-dir))
+          auto-save-file-name-transforms `((".*" ,backup-dir t))
+          create-lockfiles nil))
 
-(set-language-environment "UTF-8")
-(prefer-coding-system 'utf-8)
+  (set-language-environment "UTF-8")
+  (prefer-coding-system 'utf-8)
 
-(which-key-mode 1)
-(setq which-key-idle-delay 0.4)
-
-(recentf-mode 1)
-(savehist-mode 1)
-(save-place-mode 1)
-(global-auto-revert-mode 1)
-(delete-selection-mode 1)
-(electric-pair-mode 1)
-(pixel-scroll-precision-mode 1)
-(column-number-mode 1)
-(show-paren-mode 1)
-
-(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+  (which-key-mode 1)
+  (recentf-mode 1)
+  (savehist-mode 1)
+  (save-place-mode 1)
+  (global-auto-revert-mode 1)
+  (delete-selection-mode 1)
+  (electric-pair-mode 1)
+  (pixel-scroll-precision-mode 1)
+  (column-number-mode 1)
+  (show-paren-mode 1))
 
 ;; 补全与搜索: Vertico + Orderless + Marginalia + Consult + Embark
-(vertico-mode 1)
-(setq vertico-cycle t)
+(use-package vertico
+  :custom
+  (vertico-cycle t)
+  :init
+  (vertico-mode 1))
 
-(setq completion-styles '(orderless basic)
-      completion-category-defaults nil
-      completion-category-overrides '((file (styles partial-completion))))
+(use-package orderless
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-defaults nil)
+  (completion-category-overrides '((file (styles partial-completion)))))
 
-(marginalia-mode 1)
-(with-eval-after-load 'marginalia
+(use-package marginalia
+  :init
+  (marginalia-mode 1))
+
+(use-package nerd-icons-completion
+  :after marginalia
+  :config
+  (nerd-icons-completion-mode 1)
   (nerd-icons-completion-marginalia-setup))
-(nerd-icons-completion-mode 1)
 
-(global-set-key (kbd "C-s") #'consult-line)
-(global-set-key (kbd "C-x b") #'consult-buffer)
-(global-set-key (kbd "M-y") #'consult-yank-pop)
-(global-set-key (kbd "M-g g") #'consult-goto-line)
-(global-set-key (kbd "M-g i") #'consult-imenu)
-(global-set-key (kbd "M-s r") #'consult-ripgrep)
-(global-set-key (kbd "M-s f") #'consult-fd)
+(use-package consult
+  :bind
+  (("C-s" . consult-line)
+   ("C-x b" . consult-buffer)
+   ("M-y" . consult-yank-pop)
+   ("M-g g" . consult-goto-line)
+   ("M-g i" . consult-imenu)
+   ("M-s r" . consult-ripgrep)
+   ("M-s f" . consult-fd)))
 
-(global-set-key (kbd "C-.") #'embark-act)
-(with-eval-after-load 'embark
-  (require 'embark-consult))
+(use-package embark
+  :bind
+  ("C-." . embark-act))
+
+(use-package embark-consult
+  :after (embark consult))
 
 ;; 代码自动补全: Corfu + Cape + Nerd Icons
-(setq corfu-auto t
-      corfu-auto-delay 0.15
-      corfu-auto-prefix 2
-      corfu-cycle t
-      corfu-quit-no-match 'separator)
-(global-corfu-mode 1)
-(corfu-popupinfo-mode 1)
+(use-package corfu
+  :custom
+  (corfu-auto t)
+  (corfu-auto-delay 0.15)
+  (corfu-auto-prefix 2)
+  (corfu-cycle t)
+  (corfu-quit-no-match 'separator)
+  :init
+  (global-corfu-mode 1)
+  (corfu-popupinfo-mode 1))
 
-(with-eval-after-load 'corfu
+(use-package nerd-icons-corfu
+  :after corfu
+  :config
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
-(add-to-list 'completion-at-point-functions #'cape-dabbrev)
-(add-to-list 'completion-at-point-functions #'cape-file)
+(use-package cape
+  :defer t
+  :init
+  (add-to-list 'completion-at-point-functions #'cape-dabbrev)
+  (add-to-list 'completion-at-point-functions #'cape-file))
 
 ;; Tree-sitter 与语言模式
-(setq treesit-auto-install nil)
-(global-treesit-auto-mode 1)
-(add-to-list 'auto-mode-alist '("\\.nix\\'" . nix-ts-mode))
+(use-package treesit-auto
+  :custom
+  (treesit-auto-install nil)
+  :config
+  (global-treesit-auto-mode 1))
+
+(use-package nix-ts-mode
+  :mode "\\.nix\\'")
+
+(use-package markdown-mode
+  :mode ("\\.md\\'" "\\.markdown\\'"))
 
 ;; Eglot LSP + emacs-lsp-booster
-(setq eglot-autoshutdown t)
-(with-eval-after-load 'eglot
-  (eglot-booster-mode 1)
-  (define-key eglot-mode-map (kbd "C-c l r") #'eglot-rename)
-  (define-key eglot-mode-map (kbd "C-c l a") #'eglot-code-actions)
-  (define-key eglot-mode-map (kbd "C-c l f") #'eglot-format))
+(use-package eglot
+  :defer t
+  :custom
+  (eglot-autoshutdown t)
+  :bind
+  (:map eglot-mode-map
+        ("C-c l r" . eglot-rename)
+        ("C-c l a" . eglot-code-actions)
+        ("C-c l f" . eglot-format)))
+
+(use-package eglot-booster
+  :after eglot
+  :config
+  (eglot-booster-mode 1))
 
 ;; Git + Direnv + 终端
-(global-set-key (kbd "C-x g") #'magit-status)
-(global-diff-hl-mode 1)
-(diff-hl-flydiff-mode 1)
-(with-eval-after-load 'magit
-  (add-hook 'magit-post-refresh-hook #'diff-hl-magit-post-refresh))
+(use-package magit
+  :bind
+  ("C-x g" . magit-status))
 
-(global-set-key (kbd "C-c t") #'vterm)
-(envrc-global-mode 1)
+(use-package diff-hl
+  :hook
+  (magit-post-refresh . diff-hl-magit-post-refresh)
+  :init
+  (global-diff-hl-mode 1)
+  (diff-hl-flydiff-mode 1))
+
+(use-package vterm
+  :bind
+  ("C-c t" . vterm))
+
+(use-package envrc
+  :hook
+  (after-init . envrc-global-mode))
 
 ;; Org-mode + org-modern + org-appear
-(setq org-directory (expand-file-name "~/Document/org")
-      org-startup-indented t
-      org-hide-emphasis-markers t
-      org-pretty-entities t
-      org-src-fontify-natively t
-      org-src-tab-acts-natively t
-      org-return-follows-link t)
-(make-directory org-directory t)
+(use-package org
+  :bind
+  (("C-c a" . org-agenda)
+   ("C-c c" . org-capture))
+  :custom
+  (org-directory (expand-file-name "~/Document/org"))
+  (org-startup-indented t)
+  (org-hide-emphasis-markers t)
+  (org-pretty-entities t)
+  (org-src-fontify-natively t)
+  (org-src-tab-acts-natively t)
+  (org-return-follows-link t)
+  :init
+  (make-directory (expand-file-name "~/Document/org") t))
 
-(global-set-key (kbd "C-c a") #'org-agenda)
-(global-set-key (kbd "C-c c") #'org-capture)
+(use-package org-modern
+  :after org
+  :config
+  (global-org-modern-mode 1))
 
-(global-org-modern-mode 1)
-(add-hook 'org-mode-hook #'org-appear-mode)
+(use-package org-appear
+  :hook
+  (org-mode . org-appear-mode))
 
 ;; Org-roam 双链笔记
-(setq org-roam-directory (expand-file-name "roam" org-directory)
-      org-roam-database-connector 'sqlite-builtin)
-(make-directory org-roam-directory t)
-
-(with-eval-after-load 'org-roam
+(use-package org-roam
+  :custom
+  (org-roam-directory (expand-file-name "~/Document/org/roam"))
+  (org-roam-database-connector 'sqlite-builtin)
+  :bind
+  (("C-c n f" . org-roam-node-find)
+   ("C-c n i" . org-roam-node-insert)
+   ("C-c n l" . org-roam-buffer-toggle)
+   ("C-c n c" . org-roam-capture))
+  :init
+  (make-directory (expand-file-name "~/Document/org/roam") t)
+  :config
   (org-roam-db-autosync-mode 1))
 
-(global-set-key (kbd "C-c n f") #'org-roam-node-find)
-(global-set-key (kbd "C-c n i") #'org-roam-node-insert)
-(global-set-key (kbd "C-c n l") #'org-roam-buffer-toggle)
-(global-set-key (kbd "C-c n c") #'org-roam-capture)
+(use-package org-roam-ui
+  :after org-roam
+  :defer t)
 
 ;; PDF 阅读: pdf-tools (使用 Nix 预编译 epdfinfo)
-(pdf-loader-install)
-(add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode -1)))
+(use-package pdf-tools
+  :init
+  (pdf-loader-install)
+  (add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode -1))))
 
 ;;; init.el ends here

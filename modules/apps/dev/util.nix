@@ -14,15 +14,10 @@
         binsider
 
         # 抓包/逆向
-        apktool
-        jadx
-        frida-tools
         scrcpy
-        reqable
         proxypin
 
         rclone
-        vhs
       ];
     };
 }

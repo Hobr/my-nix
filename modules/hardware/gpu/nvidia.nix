@@ -20,15 +20,12 @@ in
         [
           libva
           mesa
-          virtualgl
 
           nvtop
         ]
         ++ (with pkgs.vulkanPackages_latest; [
-          vulkan-extension-layer
           vulkan-loader
           vulkan-tools
-          vulkan-validation-layers
         ]);
 
       # NVIDIA驱动

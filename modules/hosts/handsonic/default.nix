@@ -6,7 +6,7 @@
 }:
 let
   inherit (config.meta) user uid;
-  inherit (config.flake.modules) nixos homeManager;
+  inherit (config.flake.modules) nixos;
 in
 {
   flake.nixosConfigurations.handsonic = inputs.nixpkgs.lib.nixosSystem {
@@ -58,8 +58,6 @@ in
           stylix.image = self + "/assets/wallpaper.jpg";
 
           home-manager.users.${user} = {
-            imports = [ homeManager.obs ];
-
             desktop.mango.monitors = [
               "name:^eDP-1$,width:2560,height:1440,refresh:165,x:0,y:0,scale:1"
               "name:^HDMI-A-1$,width:2560,height:1440,refresh:144,x:2560,y:0,scale:1"

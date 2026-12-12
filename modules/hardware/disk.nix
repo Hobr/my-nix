@@ -74,7 +74,6 @@ in
 
     # GVFS
     services.gvfs.enable = true;
-    services.tumbler.enable = true;
 
     # 挂载
     services.udisks2 = {
@@ -90,18 +89,12 @@ in
     home-manager.users.${user}.imports = [ config.flake.modules.homeManager.disk-tools ];
   };
 
-  flake.modules.homeManager.disk-tools =
-    { pkgs, ... }:
-    {
-      services.udiskie = {
-        enable = true;
-        automount = true;
-        notify = true;
-        tray = "never";
-      };
-
-      home.packages = with pkgs; [
-        ddrescue
-      ];
+  flake.modules.homeManager.disk-tools = {
+    services.udiskie = {
+      enable = true;
+      automount = true;
+      notify = true;
+      tray = "never";
     };
+  };
 }

@@ -27,8 +27,6 @@
       };
 
       home.packages = with pkgs; [
-        poppler-utils
-
         python3
         nodejs
 

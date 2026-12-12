@@ -131,7 +131,6 @@ in
                 (luaInline ''
                   function()
                     hl.exec_cmd("Telegram -startintray")
-                    hl.exec_cmd("cliphist wipe")
                   end
                 '')
               ];
@@ -245,8 +244,6 @@ in
           };
         };
 
-        # 壁纸
-        services.hyprpaper.enable = true;
 
         # Polkit
         services.hyprpolkitagent.enable = true;

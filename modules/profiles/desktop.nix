@@ -10,6 +10,7 @@ in
       nixos.bluetooth
       nixos.stylix
       nixos.hyprland
+      nixos.noctalia
       nixos.media-video
       nixos.sync
     ];
@@ -19,8 +20,7 @@ in
 
   flake.modules.homeManager.desktop = {
     imports = [
-      homeManager.waybar
-      homeManager.fuzzel
+      homeManager.noctalia
       homeManager.ime
       homeManager.desktop-tools
       homeManager.terminal

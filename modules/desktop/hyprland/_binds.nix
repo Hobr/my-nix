@@ -40,8 +40,9 @@ in
       (mkExecBind (mkModKey "Q") "kitty")
       (mkExecBind (mkModKey "A") "google-chrome")
       (mkExecBind (mkModKey "E") "code")
-      (mkExecBind (mkModKey "W") "fuzzel")
-      (mkExecBind (mkModKey "V") "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy")
+      (mkExecBind (mkModKey "W") "noctalia msg panel-toggle launcher")
+      (mkExecBind (mkModKey "V") "noctalia msg panel-toggle clipboard")
+      (mkExecBind (mkModKey "L") "noctalia msg session lock")
 
       # 截图
       (mkExecBind (mkModKey "PRINT") "hyprshot -m region --raw | satty -f -")

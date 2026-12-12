@@ -6,14 +6,7 @@
     in
     {
       # 粘贴板
-      services.cliphist = {
-        enable = true;
-        systemdTargets = [ config.wayland.systemd.target ];
-      };
       home.packages = [ pkgs.wl-clipboard ];
-
-      # 消息通知
-      services.swaync.enable = true;
 
       # XDG
       xdg = {

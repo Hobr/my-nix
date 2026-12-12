@@ -253,6 +253,16 @@ in
 
         # 截图
         programs.hyprshot.enable = true;
+
+        # 截图标注
+        programs.satty = {
+          enable = true;
+          settings.general = {
+            early-exit = true;
+            copy-command = "wl-copy";
+            output-filename = "${config.xdg.userDirs.pictures}/screenshot-%Y%m%d-%H%M%S.png";
+          };
+        };
       };
     };
 }

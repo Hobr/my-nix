@@ -44,7 +44,8 @@ in
       (mkExecBind (mkModKey "V") "cliphist list | fuzzel --dmenu | cliphist decode | wl-copy")
 
       # 截图
-      (mkExecBind (mkModKey "PRINT") "hyprshot -m region")
+      (mkExecBind (mkModKey "PRINT") "hyprshot -m region --raw | satty -f -")
+      (mkExecBind (mkModKey "SHIFT + PRINT") "hyprshot -m output --raw | satty -f -")
       (mkExecBind "PRINT" "hyprshot -m output")
 
       # 窗口

@@ -60,21 +60,6 @@ in
           home-manager.users.${user} = {
             imports = [ homeManager.obs ];
 
-            # desktop.hyprland.monitors = [
-            #   {
-            #     output = "eDP-1";
-            #     mode = "2560x1440@165";
-            #     position = "auto";
-            #     scale = 1;
-            #   }
-            #   {
-            #     output = "HDMI-A-1";
-            #     mode = "2560x1440@144";
-            #     position = "auto";
-            #     scale = 1;
-            #   }
-            # ];
-
             desktop.mango.monitors = [
               "name:^eDP-1$,width:2560,height:1440,refresh:165,x:0,y:0,scale:1"
               "name:^HDMI-A-1$,width:2560,height:1440,refresh:144,x:2560,y:0,scale:1"

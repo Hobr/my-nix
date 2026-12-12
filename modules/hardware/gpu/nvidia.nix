@@ -55,12 +55,11 @@ in
     };
 
   flake.modules.homeManager.nvidia = {
-    xdg.configFile."uwsm/env-hyprland".text = ''
-      # NVIDIA
-      export __GLX_VENDOR_LIBRARY_NAME=nvidia
-      export LIBVA_DRIVER_NAME=nvidia
-      export NVD_BACKEND=direct
-      export ELECTRON_OZONE_PLATFORM_HINT=auto
-    '';
+    home.sessionVariables = {
+      __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+      LIBVA_DRIVER_NAME = "nvidia";
+      NVD_BACKEND = "direct";
+      ELECTRON_OZONE_PLATFORM_HINT = "auto";
+    };
   };
 }

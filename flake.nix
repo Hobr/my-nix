@@ -57,6 +57,11 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ## 沙箱
+    nixpak = {
+      url = "github:nixpak/nixpak";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ## 远程部署
     deploy-rs = {
       url = "github:serokell/deploy-rs";

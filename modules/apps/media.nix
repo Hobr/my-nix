@@ -37,6 +37,7 @@
           hyprpicker
           # 图片查看器
           loupe
+          gthumb
           # 图片库
           libwebp
           imagemagick

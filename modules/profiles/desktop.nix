@@ -10,6 +10,7 @@ in
       nixos.bluetooth
       nixos.stylix
       nixos.hyprland
+      nixos.media-video
       nixos.sync
     ];
 

@@ -144,6 +144,7 @@ in
             # TUN
             tun:
               enable: true
+              device: Meta
               stack: mixed
               auto-route: true
               auto-detect-interface: true
@@ -151,13 +152,11 @@ in
               dns-hijack:
                 - any:53
                 - tcp://any:53
-              # 排除内网
               route-exclude-address:
                 - 10.0.0.0/8
                 - 172.16.0.0/12
                 - 192.168.0.0/16
                 - 100.64.0.0/10
-                - fc00::/7
 
             # DNS
             dns:
@@ -315,9 +314,18 @@ in
         ln -sfn ${pkgs.v2ray-domain-list-community}/share/v2ray/geosite.dat /var/lib/private/mihomo/geosite.dat
       '';
 
-      networking.proxy = {
-        default = url;
-        noProxy = "127.0.0.1,localhost,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local";
+      networking = {
+        firewall = {
+          trustedInterfaces = [ "Meta" ];
+          extraReversePathFilterRules = ''
+            iifname "Meta" accept
+          '';
+        };
+
+        proxy = {
+          default = url;
+          noProxy = "127.0.0.1,localhost,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local";
+        };
       };
 
       environment.persistence."/persist".directories = [

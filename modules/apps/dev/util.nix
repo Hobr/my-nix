@@ -21,6 +21,7 @@
         proxypin
 
         rclone
+        vhs
       ];
     };
 }

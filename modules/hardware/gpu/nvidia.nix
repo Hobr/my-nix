@@ -23,10 +23,6 @@ in
           virtualgl
 
           nvtop
-
-          # CUDA
-          cudatoolkit
-          cudaPackages.cudnn
         ]
         ++ (with pkgs.vulkanPackages_latest; [
           vulkan-extension-layer

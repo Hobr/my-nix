@@ -32,7 +32,18 @@
     ];
 
     "nix.enableLanguageServer" = true;
-    "nix.serverPath" = "nil";
+    "nix.serverPath" = "nixd";
+    "nix.formatterPath" = "nixfmt";
+    "nix.serverSettings" = {
+      nixd = {
+        formatting.command = [ "nixfmt" ];
+        nixpkgs.expr = "import <nixpkgs> { }";
+        options = {
+          nixos.expr = "(builtins.getFlake \"/mnt/data/Project/my-nix\").nixosConfigurations.handsonic.options";
+          home-manager.expr = "(builtins.getFlake \"/mnt/data/Project/my-nix\").nixosConfigurations.handsonic.options.home-manager.users.type.getSubOptions []";
+        };
+      };
+    };
 
     "editor.cursorSmoothCaretAnimation" = "on";
     "editor.formatOnType" = false;
@@ -83,7 +94,7 @@
     "tinymist.formatterMode" = "typstyle";
     "eslint.format.enable" = true;
     "breadcrumbs.enabled" = true;
-    "redhat.telemetry.enabled" = true;
+    "redhat.telemetry.enabled" = false;
 
     "zig.zls.enabled" = "on";
 

@@ -130,7 +130,9 @@
   (:map eglot-mode-map
         ("C-c l r" . eglot-rename)
         ("C-c l a" . eglot-code-actions)
-        ("C-c l f" . eglot-format)))
+        ("C-c l f" . eglot-format))
+  :config
+  (add-to-list 'eglot-server-programs '((nix-mode nix-ts-mode) . ("nixd"))))
 
 (use-package eglot-booster
   :after eglot

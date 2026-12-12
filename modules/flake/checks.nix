@@ -10,7 +10,7 @@
           nixfmt
           deadnix
           statix
-          nil
+          nixd
           sops
           age
         ];

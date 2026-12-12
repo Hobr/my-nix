@@ -13,6 +13,8 @@
         package = pkgs.vscode.override {
           commandLineArgs = [
             "--password-store=gnome-libsecret"
+            "--enable-wayland-ime"
+            "--wayland-text-input-version=3"
           ];
         };
         mutableExtensionsDir = false;
@@ -31,7 +33,7 @@
         python3
         nodejs
 
-        nil
+        nixd
       ];
     };
 }

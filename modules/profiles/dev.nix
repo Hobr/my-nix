@@ -17,6 +17,7 @@ in
       homeManager.direnv
       homeManager.dev-util
       homeManager.vscode
+      homeManager.emacs
     ];
   };
 }

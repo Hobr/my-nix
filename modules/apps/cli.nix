@@ -51,32 +51,6 @@
         # less
         programs.less.enable = true;
 
-        # feh(图片查看器)
-        programs.feh = {
-          enable = true;
-
-          buttons = {
-            prev_img = [
-              3
-              "C-3"
-            ];
-            zoom_in = 4;
-            zoom_out = "C-4";
-          };
-
-          keybindings = {
-            prev_img = [
-              "h"
-              "Left"
-            ];
-            zoom_in = "plus";
-            zoom_out = "minus";
-          };
-        };
-
-        # Ranger
-        programs.ranger.enable = true;
-
         # Fastfetch
         programs.fastfetch.enable = true;
 

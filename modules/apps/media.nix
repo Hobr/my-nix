@@ -39,6 +39,8 @@
         home.packages = with pkgs; [
           # 选色
           hyprpicker
+          # 图片查看器
+          loupe
           # 图片库
           libwebp
           imagemagick

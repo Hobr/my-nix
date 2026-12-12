@@ -7,6 +7,7 @@
 
       # Polkit
       security.polkit.enable = true;
+      security.soteria.enable = true;
 
       # Sudo
       security.sudo = {

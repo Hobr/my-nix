@@ -8,9 +8,6 @@
       # 粘贴板
       home.packages = [ pkgs.wl-clipboard ];
 
-      # Polkit
-      services.hyprpolkitagent.enable = true;
-
       # 截图标注
       programs.satty = {
         enable = true;

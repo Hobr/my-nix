@@ -1,13 +1,10 @@
-.PHONY: boot switch deploy check fmt update history clean
+.PHONY: boot switch check fmt update history clean
 
 boot:
 	nh os boot -a . -- --max-jobs 2
 
 switch:
 	nh os switch -a . -- --max-jobs 2
-
-deploy:
-	deploy .
 
 check:
 	nix flake check

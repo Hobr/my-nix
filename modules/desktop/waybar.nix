@@ -84,7 +84,7 @@
           };
 
           disk = {
-            # path = "/";
+            path = "/nix";
             format = "󰋊 {percentage_used}%";
             interval = 60;
           };

@@ -63,9 +63,9 @@
             "video/mpeg" = "mpv.desktop";
             "video/ogg" = "mpv.desktop";
 
-            "x-scheme-handler/tg" = "org.telegram.desktop.desktop";
-            "x-scheme-handler/ton" = "org.telegram.desktop.desktop";
-            "x-scheme-handler/tonsite" = "org.telegram.desktop.desktop";
+            "x-scheme-handler/tg" = "io.github.kukuruzka165.materialgram.desktop";
+            "x-scheme-handler/ton" = "io.github.kukuruzka165.materialgram.desktop";
+            "x-scheme-handler/tonsite" = "io.github.kukuruzka165.materialgram.desktop";
             "x-scheme-handler/jetbrains" = "jetbrainsd.desktop";
             "x-scheme-handler/antigravity" = "antigravity.desktop";
             "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";

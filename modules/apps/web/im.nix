@@ -117,7 +117,7 @@
     in
     {
       home.packages = [
-        pkgs.telegram-desktop
+        pkgs.materialgram
         qqSandboxed
         wechatSandboxed
         pkgs.vesktop

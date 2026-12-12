@@ -71,7 +71,7 @@ in
           };
 
           autostart_sh = ''
-            Telegram -startintray &
+            materialgram -startintray &
           '';
 
           settings = {

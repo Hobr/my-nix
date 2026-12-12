@@ -78,8 +78,8 @@ in
           settings = {
             # 环境变量
             env = [
-              "XCURSOR_THEME,rose-pine-hyprcursor"
-              "XCURSOR_SIZE,28"
+              "XCURSOR_THEME,${config.stylix.cursor.name}"
+              "XCURSOR_SIZE,${toString config.stylix.cursor.size}"
               "QT_QPA_PLATFORM,wayland;xcb"
               "QT_WAYLAND_DISABLE_WINDOWDECORATION,1"
               "QT_AUTO_SCREEN_SCALE_FACTOR,1"
@@ -119,7 +119,7 @@ in
             animation_type_close = "slide";
 
             # 交互与触控板
-            cursor_size = 28;
+            cursor_size = config.stylix.cursor.size;
             focus_on_activate = 1;
             sloppy_focus = 1;
             warp_cursor = 1;

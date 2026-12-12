@@ -90,8 +90,8 @@ in
       config = {
         xdg.configFile."uwsm/env-hyprland".text = ''
           # Cursor
-          export HYPRCURSOR_THEME=rose-pine-hyprcursor
-          export HYPRCURSOR_SIZE=28
+          export XCURSOR_THEME=${config.stylix.cursor.name}
+          export XCURSOR_SIZE=${toString config.stylix.cursor.size}
 
           # QT
           export QT_QPA_PLATFORM='wayland;xcb'

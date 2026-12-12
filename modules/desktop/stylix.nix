@@ -12,8 +12,8 @@
 
         # 指针
         cursor = {
-          name = "rose-pine-hyprcursor";
-          package = pkgs.rose-pine-hyprcursor;
+          name = "BreezeX-RosePineDawn-Linux";
+          package = pkgs.rose-pine-cursor;
           size = 28;
         };
 

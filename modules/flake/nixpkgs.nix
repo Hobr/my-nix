@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ inputs, ... }:
 let
   nixpkgsConfig = {
     allowUnfree = true;
@@ -11,7 +11,6 @@ let
   overlays = [
     inputs.nix-vscode-extensions.overlays.default
     inputs.chinese-fonts-overlay.overlays.default
-    config.flake.overlays.modifications
   ];
 in
 {

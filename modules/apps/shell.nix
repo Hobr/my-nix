@@ -21,7 +21,15 @@ in
         shellAbbrs = {
           rm = "trash put";
           cat = "bat";
-          v = "vim";
+          v = "micro";
+          e = "emacsclient -t";
+          ls = "eza";
+          ll = "eza -la --git";
+          la = "eza -a";
+          lt = "eza --tree --level=2";
+          du = "dust";
+          grep = "rg";
+          find = "fd";
         };
 
         interactiveShellInit = ''
@@ -80,6 +88,15 @@ in
       programs.atuin = {
         enable = true;
         enableFishIntegration = true;
+        settings = {
+          style = "compact";
+          inline_height = 20;
+          search_mode = "fuzzy";
+          filter_mode_shell_up_key_binding = "directory";
+          enter_accept = true;
+          auto_sync = false;
+          update_check = false;
+        };
       };
 
       programs.starship = {

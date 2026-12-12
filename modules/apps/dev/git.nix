@@ -95,6 +95,17 @@ in
           user = {
             inherit (git) name email;
           };
+          ui = {
+            default-command = "log";
+            editor = "micro";
+            pager = "less -FRX";
+          };
+          signing = {
+            behavior = "own";
+            backend = "gpg";
+            key = git.signingKey;
+            backends.gpg.program = "${pkgs.sequoia-chameleon-gnupg}/bin/gpg-sq";
+          };
         };
       };
 

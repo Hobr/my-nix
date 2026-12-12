@@ -152,6 +152,10 @@ in
             # 窗口规则
             window_rule = [
               "is_floating:1,app_id:^Emulator$"
+              "is_floating:1,width:1080,height:720,app_id:^dev\\.noctalia\\.luciole-chooser$"
+              "is_floating:1,app_id:^com\\.gabm\\.satty$"
+              "is_floating:1,stay_focused:1,app_id:^soteria$"
+              "is_floating:1,is_global:1,title:^(Picture-in-Picture|画中画)$"
             ];
 
             # 快捷键

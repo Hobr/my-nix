@@ -12,6 +12,7 @@
   (scroll-margin 3)
   (indent-tabs-mode nil)
   (tab-width 2)
+  (word-wrap-by-category t)
   (which-key-idle-delay 0.4)
   :hook
   (prog-mode . display-line-numbers-mode)
@@ -46,7 +47,7 @@
 (use-package vertico
   :custom
   (vertico-cycle t)
-  :init
+  :config
   (vertico-mode 1))
 
 (use-package orderless
@@ -56,7 +57,7 @@
   (completion-category-overrides '((file (styles partial-completion)))))
 
 (use-package marginalia
-  :init
+  :config
   (marginalia-mode 1))
 
 (use-package nerd-icons-completion
@@ -90,8 +91,9 @@
   (corfu-auto-prefix 2)
   (corfu-cycle t)
   (corfu-quit-no-match 'separator)
-  :init
+  :config
   (global-corfu-mode 1)
+  (require 'corfu-popupinfo)
   (corfu-popupinfo-mode 1))
 
 (use-package nerd-icons-corfu
@@ -100,8 +102,7 @@
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (use-package cape
-  :defer t
-  :init
+  :config
   (add-to-list 'completion-at-point-functions #'cape-dabbrev)
   (add-to-list 'completion-at-point-functions #'cape-file))
 
@@ -116,7 +117,9 @@
   :mode "\\.nix\\'")
 
 (use-package markdown-mode
-  :mode ("\\.md\\'" "\\.markdown\\'"))
+  :mode ("\\.md\\'" "\\.markdown\\'")
+  :hook
+  (markdown-mode . visual-line-mode))
 
 ;; Eglot LSP + emacs-lsp-booster
 (use-package eglot
@@ -140,10 +143,12 @@
   ("C-x g" . magit-status))
 
 (use-package diff-hl
+  :demand t
   :hook
   (magit-post-refresh . diff-hl-magit-post-refresh)
-  :init
+  :config
   (global-diff-hl-mode 1)
+  (require 'diff-hl-flydiff)
   (diff-hl-flydiff-mode 1))
 
 (use-package vterm
@@ -156,6 +161,8 @@
 
 ;; Org-mode + org-modern + org-appear
 (use-package org
+  :hook
+  (org-mode . visual-line-mode)
   :bind
   (("C-c a" . org-agenda)
    ("C-c c" . org-capture))
@@ -199,8 +206,8 @@
   :defer t)
 
 ;; PDF 阅读: pdf-tools (使用 Nix 预编译 epdfinfo)
-(use-package pdf-tools
-  :init
+(use-package pdf-loader
+  :config
   (pdf-loader-install)
   (add-hook 'pdf-view-mode-hook (lambda () (display-line-numbers-mode -1))))
 

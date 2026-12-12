@@ -23,6 +23,7 @@ in
       nixos.sops
       nixos.nvidia
       nixos.gaming
+      nixos.sunshine
       nixos.docker
       nixos.virt
       nixos.proxy

@@ -46,6 +46,10 @@
     # NetworkManager-wait-online
     systemd.services.NetworkManager-wait-online.enable = false;
 
+    # 网络诊断 (带特权能力封装)
+    programs.bandwhich.enable = true;
+    programs.trippy.enable = true;
+
     environment.persistence."/persist".directories = [
       {
         directory = "/etc/NetworkManager/system-connections";

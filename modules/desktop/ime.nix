@@ -17,9 +17,36 @@
             qt6Packages.fcitx5-configtool
           ];
 
-          settings.addons.classicui.globalSection = {
-            Theme = lib.mkForce "plasma";
-            UseDarkTheme = false;
+          settings = {
+            inputMethod = {
+              GroupOrder."0" = "Default";
+              "Groups/0" = {
+                Name = "Default";
+                "Default Layout" = "us";
+                DefaultIM = "pinyin";
+              };
+              "Groups/0/Items/0".Name = "keyboard-us";
+              "Groups/0/Items/1".Name = "pinyin";
+              "Groups/0/Items/2".Name = "mozc";
+            };
+
+            addons = {
+              classicui.globalSection = {
+                Theme = lib.mkForce "plasma";
+                UseDarkTheme = false;
+              };
+
+              pinyin.globalSection = {
+                CloudPinyinEnabled = true;
+                CloudPinyinIndex = 2;
+                CloudPinyinAnimation = true;
+              };
+
+              cloudpinyin.globalSection = {
+                Backend = "Google";
+                MinimumPinyinLength = 2;
+              };
+            };
           };
         };
       };

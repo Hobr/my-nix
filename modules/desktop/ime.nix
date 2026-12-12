@@ -23,8 +23,5 @@
           };
         };
       };
-
-      # 触屏键盘
-      home.packages = [ pkgs.wvkbd ];
     };
 }

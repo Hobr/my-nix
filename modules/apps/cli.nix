@@ -88,8 +88,13 @@
           settings.updates.auto_update = true;
         };
 
+        # Television (通用模糊查找 TUI)
+        programs.television = {
+          enable = true;
+          enableFishIntegration = true;
+        };
+
         home.packages = with pkgs; [
-          iftop
           screen
           nitch
           bpftools_full
@@ -110,6 +115,8 @@
           inetutils
           xh
           hyperfine
+          just
+          scooter
         ];
       };
 

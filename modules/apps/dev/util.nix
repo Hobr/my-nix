@@ -11,12 +11,14 @@
         python3Packages.hf-xet
 
         # 二进制
-        ghex
+        imhex
+        binsider
 
         # 抓包/逆向
         apktool
         jadx
         frida-tools
+        scrcpy
         reqable
         proxypin
 

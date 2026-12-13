@@ -511,11 +511,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797129247,
-        "narHash": "sha256-ucsVAaU3NytWxd2iTk/WYncsn2NLQMFoiaRHExBxpfg=",
+        "lastModified": 1797146728,
+        "narHash": "sha256-EM9nV+YMoVsMK2Ze1LVo5M/e9JpCSh9/VxfN+xGrHOg=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "428ae45b531853753cd09de94523b0691feec3c3",
+        "rev": "d6eee434f0c3dab5a21fe3be733498881c556e63",
         "type": "github"
       },
       "original": {

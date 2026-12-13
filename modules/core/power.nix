@@ -46,6 +46,7 @@
           USB_EXCLUDE_BTUSB = 1;
         };
       };
+      systemd.services.tlp.after = [ "boot.automount" ];
 
       # Logind
       services.logind = {

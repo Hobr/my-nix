@@ -8,6 +8,7 @@
       # Polkit
       security.polkit.enable = true;
       security.soteria.enable = true;
+      systemd.user.services.polkit-soteria.partOf = [ "graphical-session.target" ];
 
       # Sudo
       security.sudo.enable = false;

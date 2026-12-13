@@ -48,7 +48,6 @@ in
               "mail_hobr_password"
               "mail_qq_password"
               "mail_gmail_password"
-              "mail_outlook_password"
             ]
             (_: {
               owner = user;

@@ -105,20 +105,6 @@ in
         };
         aerc.enable = true;
       };
-
-      outlook = {
-        address = "hobrlight@outlook.com";
-        userName = "hobrlight@outlook.com";
-        realName = name;
-        flavor = "outlook.office365.com";
-        passwordCommand = "cat /run/secrets/mail_outlook_password";
-        folders = {
-          sent = "Sent";
-          drafts = "Drafts";
-          trash = "Deleted";
-        };
-        aerc.enable = true;
-      };
     };
   };
 }

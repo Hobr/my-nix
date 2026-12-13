@@ -3,108 +3,102 @@ let
   inherit (config.meta.git) name email;
 in
 {
-  flake.modules.homeManager.mail = {
-    programs.aerc = {
-      enable = true;
+  flake.modules.homeManager.mail =
+    { pkgs, ... }:
+    {
+      programs.thunderbird = {
+        enable = true;
+        package = pkgs.thunderbird-bin;
+        languagePacks = [ "zh-CN" ];
 
-      extraConfig = {
-        general = {
-          unsafe-accounts-conf = true;
-          pgp-provider = "gpg";
+        policies = {
+          DisableTelemetry = true;
+          DisableAppUpdate = true;
+          DontCheckDefaultClient = true;
+          OfferToSaveLogins = true;
         };
 
-        ui = {
-          mouse-enabled = true;
-          threading-enabled = true;
-          dirlist-tree = true;
-          fuzzy-complete = true;
-          border-char-vertical = "│";
-          border-char-horizontal = "─";
+        profiles.hobr = {
+          isDefault = true;
+          unifiedFolders.enable = true;
+          accountsOrder = [
+            "hobr"
+            "gmail"
+            "qq"
+            "outlook"
+          ];
         };
 
-        viewer = {
-          alternatives = "text/plain,text/html";
-          always-show-mime = true;
+        settings = {
+          "extensions.strictCompatibility" = false;
+          "mail.biff.show_alert" = true;
+          "mail.biff.use_system_alert" = true;
+          "mail.compose.default_to_paragraph" = false;
+          "mail.pane_config.dynamic" = 2;
+          "mail.shell.checkDefaultClient" = false;
+          "mail.tabs.drawInTitlebar" = true;
+          "mailnews.default_sort_type" = 18;
+          "mailnews.default_sort_order" = 2;
+          "mailnews.mark_message_read.delay" = true;
+          "mailnews.mark_message_read.delay.interval" = 3;
+          "mailnews.message_display.disable_remote_image" = true;
+          "mailnews.start_page.enabled" = false;
+          "privacy.donottrackheader.enabled" = true;
+          "toolkit.telemetry.enabled" = false;
+        };
+      };
+
+      accounts.email.accounts = {
+        hobr = {
+          primary = true;
+          address = email;
+          userName = email;
+          realName = name;
+          imap = {
+            host = "imap.qiye.aliyun.com";
+            port = 993;
+            tls.enable = true;
+          };
+          smtp = {
+            host = "smtp.qiye.aliyun.com";
+            port = 465;
+            tls.enable = true;
+          };
+          thunderbird.enable = true;
         };
 
-        compose = {
-          reply-to-self = false;
-          empty-subject-warning = true;
-          no-attachment-warning = "^[^>]*attach(ed|ment)|附件";
+        gmail = {
+          address = "hobrimttxx@gmail.com";
+          userName = "hobrimttxx@gmail.com";
+          realName = name;
+          flavor = "gmail.com";
+          thunderbird.enable = true;
         };
 
-        filters = ''
-          text/plain=colorize
-          text/calendar=calendar
-          message/delivery-status=colorize
-          message/rfc822=colorize
-          text/html=html | colorize
-        '';
+        outlook = {
+          address = "hobrlight@outlook.com";
+          userName = "hobrlight@outlook.com";
+          realName = name;
+          flavor = "outlook.office365.com";
+          thunderbird.enable = true;
+        };
 
-        openers = {
-          "text/html" = "xdg-open";
-          "application/pdf" = "xdg-open";
-          "image/*" = "xdg-open";
+        qq = {
+          address = "mkowes@vip.qq.com";
+          userName = "mkowes@vip.qq.com";
+          realName = name;
+          imap = {
+            host = "imap.qq.com";
+            port = 993;
+            tls.enable = true;
+          };
+          smtp = {
+            host = "smtp.qq.com";
+            port = 465;
+            tls.enable = true;
+          };
+          thunderbird.enable = true;
         };
       };
     };
-
-    accounts.email.accounts = {
-      hobr = {
-        primary = true;
-        address = email;
-        userName = email;
-        realName = name;
-        passwordCommand = "cat /run/secrets/mail_hobr_password";
-        imap = {
-          host = "imap.qiye.aliyun.com";
-          port = 993;
-          tls.enable = true;
-        };
-        smtp = {
-          host = "smtp.qiye.aliyun.com";
-          port = 465;
-          tls.enable = true;
-        };
-        aerc.enable = true;
-      };
-
-      qq = {
-        address = "mkowes@vip.qq.com";
-        userName = "mkowes@vip.qq.com";
-        realName = name;
-        passwordCommand = "cat /run/secrets/mail_qq_password";
-        imap = {
-          host = "imap.qq.com";
-          port = 993;
-          tls.enable = true;
-        };
-        smtp = {
-          host = "smtp.qq.com";
-          port = 465;
-          tls.enable = true;
-        };
-        folders = {
-          sent = "Sent Messages";
-          drafts = "Drafts";
-          trash = "Deleted Messages";
-        };
-        aerc.enable = true;
-      };
-
-      gmail = {
-        address = "hobrimttxx@gmail.com";
-        userName = "hobrimttxx@gmail.com";
-        realName = name;
-        flavor = "gmail.com";
-        passwordCommand = "cat /run/secrets/mail_gmail_password";
-        folders = {
-          sent = "[Gmail]/Sent Mail";
-          drafts = "[Gmail]/Drafts";
-          trash = "[Gmail]/Trash";
-        };
-        aerc.enable = true;
-      };
-    };
-  };
 }

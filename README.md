@@ -12,13 +12,15 @@ export all_proxy=socks5://192.168.1.102:7891
 nix-shell -p git --run "git clone https://github.com/Hobr/my-nix.git"
 cd my-nix
 
+su
+
 # 核对目标磁盘 ID 是否与 modules/hardware/disko.nix 一致
 ls -la /dev/disk/by-id/ | grep nvme
 
 sed -i 's|(import ./_filesystem.nix { inherit uid; })|nixos.disko-btrfs-luks|; s|nixos.boot-secure|nixos.boot-systemd|' modules/hosts/handsonic/default.nix
 
 # disko
-nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
   --mode destroy,format,mount \
   --flake .#default
 
@@ -52,7 +54,7 @@ reboot
 
 ```bash
 vgchange -ay system && cryptsetup open /dev/system/root luksroot
-nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode mount --flake github:Hobr/my-nix#default
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode mount --flake github:Hobr/my-nix#default
 ```
 
 ## 安装后

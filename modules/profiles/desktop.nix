@@ -27,6 +27,7 @@ in
       homeManager.docs
       homeManager.browser
       homeManager.im
+      homeManager.mail
       homeManager.download
       homeManager.media-video
       homeManager.media-image

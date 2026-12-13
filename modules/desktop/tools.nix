@@ -63,6 +63,7 @@
             "video/mpeg" = "mpv.desktop";
             "video/ogg" = "mpv.desktop";
 
+            "x-scheme-handler/mailto" = "aerc.desktop";
             "x-scheme-handler/tg" = "org.telegram.desktop.desktop";
             "x-scheme-handler/ton" = "org.telegram.desktop.desktop";
             "x-scheme-handler/tonsite" = "org.telegram.desktop.desktop";

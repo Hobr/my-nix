@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   self,
   ...
 }:
@@ -40,7 +41,20 @@ in
             group = "users";
             mode = "0400";
           };
-        };
+        }
+        //
+          lib.genAttrs
+            [
+              "mail_hobr_password"
+              "mail_qq_password"
+              "mail_gmail_password"
+              "mail_outlook_password"
+            ]
+            (_: {
+              owner = user;
+              group = "users";
+              mode = "0400";
+            });
 
         templates."nix-access-tokens.conf" = {
           content = ''

@@ -36,7 +36,9 @@
 
           # 镜像
           substituters = [
+            "https://mirror.nju.edu.cn/nix-channels/store"
             "https://mirror.sjtu.edu.cn/nix-channels/store"
+            "https://mirrors.ustc.edu.cn/nix-channels/store"
             "https://cache.nixos.org/"
 
             "https://cache.numtide.com"

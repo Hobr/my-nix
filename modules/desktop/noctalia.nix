@@ -1,6 +1,37 @@
 { config, lib, ... }:
 let
   inherit (config.meta) user;
+
+  mkLoginBox = output: {
+    box_height = 196.0;
+    box_width = 810.0;
+    cx = 1280.0;
+    cy = 1258.0;
+    inherit output;
+    placement_height = 1440.0;
+    placement_width = 2560.0;
+    rotation = 0.0;
+    type = "login_box";
+
+    settings = {
+      background_color = "surface_container";
+      background_opacity = 0.88;
+      background_radius = 12.0;
+      center_password_text = false;
+      input_opacity = 1.0;
+      input_radius = 6.0;
+      layout = "regular";
+      show_caps_lock = true;
+      show_keyboard_layout = true;
+      show_login_button = true;
+      show_media = true;
+      show_media_controls = true;
+      show_password_reveal = true;
+      show_session_buttons = true;
+      show_unlock_hint = true;
+      show_weather = true;
+    };
+  };
 in
 {
   flake.modules.nixos.noctalia =
@@ -40,25 +71,23 @@ in
           contact_shadow = true;
           layer = "auto";
           margin_ends = 500;
+          padding = 15;
           radius_top_left = 11;
           radius_top_right = 11;
           reserve_space = false;
           smart_auto_hide = true;
           thickness = 40;
           start = [
-            "launcher"
-            "workspaces"
-            "tray"
-          ];
-          end = [
+            "bluetooth"
+            "battery"
+            "brightness"
+            "network"
             "network_rx"
             "network_tx"
-            "network"
-            "bluetooth"
-            "brightness"
-            "battery"
+          ];
+          end = [
+            "tray"
             "volume"
-            "control-center"
             "session"
           ];
         };
@@ -140,7 +169,10 @@ in
         lockscreen_widgets = {
           enabled = false;
           schema_version = 2;
-          widget_order = [ "lockscreen-login-box@eDP-1" ];
+          widget_order = [
+            "lockscreen-login-box@eDP-1"
+            "lockscreen-login-box@HDMI-A-1"
+          ];
 
           grid = {
             cell_size = 16;
@@ -148,35 +180,9 @@ in
             visible = true;
           };
 
-          widget."lockscreen-login-box@eDP-1" = {
-            box_height = 196.0;
-            box_width = 810.0;
-            cx = 1280.0;
-            cy = 1258.0;
-            output = "eDP-1";
-            placement_height = 1440.0;
-            placement_width = 2560.0;
-            rotation = 0.0;
-            type = "login_box";
-
-            settings = {
-              background_color = "surface_container";
-              background_opacity = 0.88;
-              background_radius = 12.0;
-              center_password_text = false;
-              input_opacity = 1.0;
-              input_radius = 6.0;
-              layout = "regular";
-              show_caps_lock = true;
-              show_keyboard_layout = true;
-              show_login_button = true;
-              show_media = true;
-              show_media_controls = true;
-              show_password_reveal = true;
-              show_session_buttons = true;
-              show_unlock_hint = true;
-              show_weather = true;
-            };
+          widget = {
+            "lockscreen-login-box@eDP-1" = mkLoginBox "eDP-1";
+            "lockscreen-login-box@HDMI-A-1" = mkLoginBox "HDMI-A-1";
           };
         };
 

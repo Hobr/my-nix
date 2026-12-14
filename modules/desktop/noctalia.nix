@@ -68,17 +68,20 @@ in
         audio.spectrum_frame_rate = 120;
 
         bar.default = {
+          background_opacity = 0.9;
+          capsule = true;
           contact_shadow = true;
           layer = "auto";
+          margin_edge = 10;
           margin_ends = 500;
           padding = 15;
+          radius = 15;
           radius_top_left = 11;
           radius_top_right = 11;
           reserve_space = false;
           smart_auto_hide = true;
           thickness = 40;
           start = [
-            "bluetooth"
             "battery"
             "brightness"
             "network"
@@ -88,6 +91,7 @@ in
           end = [
             "tray"
             "volume"
+            "bluetooth"
             "session"
           ];
         };
@@ -150,7 +154,7 @@ in
           active_monitor_only = true;
           auto_hide_reveal_delay_ms = 100;
           background_opacity = lib.mkForce 0.25;
-          enabled = true;
+          enabled = false;
           icon_shadow = true;
           launcher_position = "start";
           reserve_space = false;
@@ -159,11 +163,16 @@ in
         };
 
         hot_corners = {
-          delay_ms = 500;
+          delay_ms = 250;
           enabled = true;
           bottom_left.action = "window_switcher";
           top_left.action = "launcher";
           top_right.action = "control_center";
+        };
+
+        lockscreen = {
+          blur_intensity = 0.75;
+          tint_intensity = 0.5;
         };
 
         lockscreen_widgets = {
@@ -187,7 +196,9 @@ in
         };
 
         shell = {
+          screen_time_enabled = true;
           settings_expand_all_groups = true;
+          settings_show_advanced = false;
           settings_window_translucent = true;
           telemetry_enabled = false;
 
@@ -207,7 +218,7 @@ in
 
           screen_corners = {
             enabled = true;
-            size = 50;
+            size = 25;
           };
 
           session.actions = [
@@ -221,7 +232,7 @@ in
             {
               action = "logout";
               countdown_seconds = 0.0;
-              enabled = true;
+              enabled = false;
               shortcut = "2";
               variant = "default";
             }
@@ -241,6 +252,13 @@ in
             }
           ];
         };
+
+        theme.templates = {
+          enable_builtin_templates = false;
+          enable_community_templates = false;
+        };
+
+        wallpaper.transition_on_startup = true;
 
         weather.enabled = false;
       };

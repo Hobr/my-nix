@@ -57,8 +57,8 @@ in
 
           home-manager.users.${user} = {
             desktop.mango.monitors = [
-              "name:^eDP-1$,width:2560,height:1440,refresh:165,x:0,y:0,scale:1"
-              "name:^HDMI-A-1$,width:2560,height:1440,refresh:144,x:2560,y:0,scale:1"
+              "name:^HDMI-A-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1"
+              "name:^eDP-1$,width:2560,height:1440,refresh:165,x:2560,y:0,scale:1"
             ];
           };
         }

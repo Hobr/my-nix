@@ -15,15 +15,6 @@
   # 打印机
   services.printing.enable = false;
 
-  # 罗技
-  programs.solaar = {
-    enable = true;
-    userService = {
-      enable = true;
-      window = "hide";
-    };
-  };
-
   # 电源管理
   powerManagement.enable = true;
 

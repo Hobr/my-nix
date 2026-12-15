@@ -23,10 +23,6 @@ in
           cat = "bat";
           v = "micro";
           e = "emacsclient -t";
-          ls = "eza";
-          ll = "eza -la --git";
-          la = "eza -a";
-          lt = "eza --tree --level=2";
           du = "dust";
           grep = "rg";
           find = "fd";

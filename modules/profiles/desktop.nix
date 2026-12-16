@@ -13,6 +13,7 @@ in
       nixos.noctalia
       nixos.media-video
       nixos.sync
+      nixos.kdeconnect
     ];
 
     home-manager.users.${user}.imports = [ homeManager.desktop ];

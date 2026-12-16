@@ -12,6 +12,7 @@ in
         remotePlay.openFirewall = true;
         localNetworkGameTransfers.openFirewall = true;
         gamescopeSession.enable = true;
+        protontricks.enable = true;
         extraCompatPackages = with pkgs; [
           proton-ge-bin
         ];
@@ -48,10 +49,6 @@ in
       };
 
       users.users.${user}.extraGroups = [ "gamemode" ];
-
-      environment.systemPackages = with pkgs; [
-        protontricks
-      ];
 
       home-manager.users.${user}.imports = [ config.flake.modules.homeManager.gaming ];
     };

@@ -48,7 +48,6 @@
 
       home.packages = with pkgs; [
         emacs-lsp-booster
-        fd
       ];
 
       xdg.configFile = {

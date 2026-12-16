@@ -93,6 +93,7 @@
     "python.languageServer" = "Pylance";
     "tinymist.formatterMode" = "typstyle";
     "eslint.format.enable" = true;
+    "npm.packageManager" = "pnpm";
     "breadcrumbs.enabled" = true;
     "redhat.telemetry.enabled" = false;
 

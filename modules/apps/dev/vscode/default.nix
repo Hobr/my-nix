@@ -26,6 +26,9 @@
         };
       };
 
+      # pnpm
+      programs.pnpm.enable = true;
+
       home.packages = with pkgs; [
         python3
         nodejs

@@ -342,13 +342,14 @@
     gnu =
       { pkgs, ... }:
       {
+        programs.grep.enable = true;
+        programs.jq.enable = true;
+
         home.packages = with pkgs; [
           coreutils-full
           gnumake
           gnused
-          gnugrep
           gnutar
-          jq
         ];
       };
   };

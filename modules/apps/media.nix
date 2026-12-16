@@ -9,7 +9,7 @@
 
   flake.modules.homeManager = {
     media-audio =
-      { config, pkgs, ... }:
+      { config, ... }:
       {
         # MPD
         services.mpd = {
@@ -54,10 +54,12 @@
           '';
         };
 
-        home.packages = with pkgs; [
-          # 音乐播放器
-          amberol
-        ];
+        # 音乐播放器
+        services.amberol = {
+          enable = true;
+          enableRecoloring = true;
+          replaygain = "track";
+        };
       };
 
     media-image =

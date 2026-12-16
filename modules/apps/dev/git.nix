@@ -82,8 +82,23 @@ in
       # LazyGit
       programs.lazygit = {
         enable = true;
+        enableFishIntegration = true;
         settings = {
-          git.overrideGpg = true;
+          gui = {
+            nerdFontsVersion = "3";
+            border = "rounded";
+            showFileTree = true;
+            showRandomTip = false;
+            expandFocusedSidePanel = true;
+          };
+          git = {
+            overrideGpg = true;
+            diffRenderers = [
+              {
+                command = "delta --{{colorScheme}} --paging=never";
+              }
+            ];
+          };
         };
       };
 
@@ -123,10 +138,41 @@ in
       };
 
       # Jujutsu TUI
-      programs.jjui.enable = true;
+      programs.jjui = {
+        enable = true;
+        settings = {
+          ui = {
+            auto_refresh_interval = 3;
+            mouse_support = true;
+          };
+          preview = {
+            position = "auto";
+            show_at_start = true;
+            width_percentage = 50.0;
+          };
+          revisions.abandon.retain_bookmarks = true;
+          oplog.limit = 200;
+        };
+      };
+
+      # GitHub CLI
+      programs.gh = {
+        enable = true;
+        extensions = with pkgs; [
+          gh-dash
+        ];
+        settings = {
+          git_protocol = "ssh";
+          editor = "micro";
+          prompt = "enabled";
+          aliases = {
+            co = "pr checkout";
+            pv = "pr view";
+          };
+        };
+      };
 
       home.packages = with pkgs; [
-        gh
         git-xet
       ];
     };

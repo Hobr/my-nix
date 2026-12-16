@@ -32,9 +32,10 @@ in
   flake.modules.homeManager.audio =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        playerctl
+      # MPRIS 媒体控制守护进程
+      services.playerctld.enable = true;
 
+      home.packages = with pkgs; [
         gst_all_1.gstreamer
         gst_all_1.gst-libav
         gst_all_1.gst-plugins-base

@@ -55,8 +55,10 @@ in
       };
     };
 
+    # Btrfs 压缩率查看
+    programs.compsize.enable = true;
+
     environment.systemPackages = with pkgs; [
-      compsize
       btdu
     ];
 

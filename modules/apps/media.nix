@@ -9,19 +9,50 @@
 
   flake.modules.homeManager = {
     media-audio =
-      { pkgs, ... }:
+      { config, pkgs, ... }:
       {
         # MPD
         services.mpd = {
           enable = true;
-          extraConfig = "";
+          musicDirectory = config.xdg.userDirs.music;
+          extraConfig = ''
+            audio_output {
+              type "pipewire"
+              name "PipeWire Sound Server"
+            }
+            auto_update "yes"
+          '';
         };
 
         # MPD歌词
         services.mpd-mpris.enable = true;
 
         # rmpc
-        programs.rmpc.enable = true;
+        programs.rmpc = {
+          enable = true;
+          config = ''
+            #![enable(implicit_some)]
+            #![enable(unwrap_newtypes)]
+            #![enable(unwrap_variant_newtypes)]
+            (
+                address: "127.0.0.1:6600",
+                volume_step: 5,
+                max_fps: 60,
+                scrolloff: 3,
+                wrap_navigation: true,
+                enable_mouse: true,
+                enable_config_hot_reload: true,
+                status_update_interval_ms: 500,
+                select_current_song_on_change: true,
+                album_art: (
+                    method: Kitty,
+                    max_size_px: (width: 1200, height: 1200),
+                    vertical_align: Center,
+                    horizontal_align: Center,
+                ),
+            )
+          '';
+        };
 
         home.packages = with pkgs; [
           # 音乐播放器
@@ -45,7 +76,7 @@
       };
 
     media-video =
-      { pkgs, ... }:
+      { config, pkgs, ... }:
       {
         programs.mpv = {
           enable = true;
@@ -73,9 +104,26 @@
           };
         };
 
+        # 视频下载
+        programs.yt-dlp = {
+          enable = true;
+          settings = {
+            format = "bv*+ba/b";
+            merge-output-format = "mkv";
+            embed-metadata = true;
+            embed-thumbnail = true;
+            embed-subs = true;
+            sub-langs = "zh.*,en.*,ja.*";
+            sponsorblock-mark = "all";
+            downloader = "aria2c";
+            downloader-args = "aria2c:'-c -x8 -s8 -k1M'";
+            paths = "home:${config.xdg.userDirs.videos}";
+            output = "%(title)s [%(id)s].%(ext)s";
+          };
+        };
+
         home.packages = with pkgs; [
           ffmpeg
-          yt-dlp
           mkvtoolnix
           losslesscut-bin
           aegisub

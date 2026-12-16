@@ -26,19 +26,56 @@ in
       };
 
       # Gamescope
-      programs.gamescope.enable = true;
+      programs.gamescope = {
+        enable = true;
+        capSysNice = true;
+      };
 
       # GameMode
       programs.gamemode = {
         enable = true;
         enableRenice = true;
+        settings = {
+          general = {
+            renice = 10;
+            inhibit_screensaver = 1;
+          };
+          custom = {
+            start = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'GameMode started'";
+            end = "${pkgs.libnotify}/bin/notify-send 'GameMode' 'GameMode ended'";
+          };
+        };
       };
 
       users.users.${user}.extraGroups = [ "gamemode" ];
 
       environment.systemPackages = with pkgs; [
-        mangohud
         protontricks
       ];
+
+      home-manager.users.${user}.imports = [ config.flake.modules.homeManager.gaming ];
     };
+
+  flake.modules.homeManager.gaming = {
+    programs.mangohud = {
+      enable = true;
+      settings = {
+        legacy_layout = false;
+        position = "top-left";
+        toggle_hud = "Shift_R+F12";
+        fps = true;
+        frametime = true;
+        frame_timing = true;
+        gpu_stats = true;
+        gpu_temp = true;
+        gpu_power = true;
+        vram = true;
+        cpu_stats = true;
+        cpu_temp = true;
+        cpu_power = true;
+        ram = true;
+        gamemode = true;
+      };
+    };
+  };
 }

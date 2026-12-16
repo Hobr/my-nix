@@ -141,6 +141,7 @@
           hyperfine
           just
           scooter
+          lazyjournal
         ];
       };
 

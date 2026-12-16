@@ -465,11 +465,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797382177,
-        "narHash": "sha256-mYD7MdNQqB2YaGvjJ7WY2efGOG5+AKs1egfDltBObw0=",
+        "lastModified": 1797396211,
+        "narHash": "sha256-lNOG8TfIO0c9B6ZVQEQxTRC6Hn43Vn8/2xvsC5Rs0+s=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "19214f9d8530791757f8e555f652ab83596627ff",
+        "rev": "c7319fca6cbe97a575506ce4e57cabfb7f89c3ee",
         "type": "github"
       },
       "original": {
@@ -487,11 +487,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1797384693,
-        "narHash": "sha256-bEhkSfDdZOOXTLL1wcFgpGEi9UyZlZLIpdISI3FVv8o=",
+        "lastModified": 1797395263,
+        "narHash": "sha256-OAtYiGnkoeh5TUu0K72sQtW4rG5g+HW81FHzBkvfcgE=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "084e8ffbff0a43ed03b4879bb6fc424139af223d",
+        "rev": "ccafa37fca9b18c68cfb171bf38df494afc5a6b3",
         "type": "github"
       },
       "original": {

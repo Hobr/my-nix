@@ -7,10 +7,14 @@
         onlyoffice-desktopeditors
         # 文献
         zotero
-        # 阅读
-        foliate
-        # 学习
-        anki-bin
       ];
+
+      # 阅读器
+      programs.readest = {
+        enable = true;
+        settings = {
+          telemetryEnabled = false;
+        };
+      };
     };
 }

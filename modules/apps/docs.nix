@@ -3,11 +3,12 @@
     { pkgs, ... }:
     {
       home.packages = with pkgs; [
-        # Office
-        onlyoffice-desktopeditors
         # 文献
         zotero
       ];
+
+      # Office
+      programs.onlyoffice.enable = true;
 
       # 阅读器
       programs.readest = {

@@ -60,6 +60,55 @@ in
               "name:^HDMI-A-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1"
               "name:^eDP-1$,width:2560,height:1440,refresh:165,x:2560,y:0,scale:1"
             ];
+
+            # 动态显示器布局管理
+            services.shikane = {
+              enable = true;
+              settings = {
+                profile = [
+                  {
+                    name = "dual-hdmi-left";
+                    output = [
+                      {
+                        match = "HDMI-A-1";
+                        enable = true;
+                        mode = "2560x1440@144Hz";
+                        position = {
+                          x = 0;
+                          y = 0;
+                        };
+                        scale = 1.0;
+                      }
+                      {
+                        match = "eDP-1";
+                        enable = true;
+                        mode = "2560x1440@165Hz";
+                        position = {
+                          x = 2560;
+                          y = 0;
+                        };
+                        scale = 1.0;
+                      }
+                    ];
+                  }
+                  {
+                    name = "laptop-only";
+                    output = [
+                      {
+                        match = "eDP-1";
+                        enable = true;
+                        mode = "2560x1440@165Hz";
+                        position = {
+                          x = 0;
+                          y = 0;
+                        };
+                        scale = 1.0;
+                      }
+                    ];
+                  }
+                ];
+              };
+            };
           };
         }
       )

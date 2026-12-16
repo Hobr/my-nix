@@ -102,5 +102,23 @@ in
           "jetpack"
         ];
       };
+
+      # 让 nix develop / nix-shell 等保持在 fish 中运行
+      programs.nix-your-shell = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
+      # 跨 CLI 统一智能补全
+      programs.carapace = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+
+      # 命令纠错建议
+      programs.pay-respects = {
+        enable = true;
+        enableFishIntegration = true;
+      };
     };
 }

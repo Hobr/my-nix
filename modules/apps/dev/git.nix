@@ -38,7 +38,6 @@ in
           push.autoSetupRemote = true;
           fetch.prune = true;
           diff.algorithm = "histogram";
-          merge.conflictStyle = "zdiff3";
           rerere.enabled = true;
         };
 
@@ -114,6 +113,13 @@ in
         enable = true;
         git.enable = false;
         jujutsu.enable = true;
+      };
+
+      # 语法感知合并解决器
+      programs.mergiraf = {
+        enable = true;
+        enableGitIntegration = true;
+        enableJujutsuIntegration = true;
       };
 
       # Jujutsu TUI

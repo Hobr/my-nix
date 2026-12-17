@@ -1,10 +1,10 @@
 .PHONY: boot switch check fmt update history clean
 
 boot:
-	nh os boot -a . -- --max-jobs 2
+	nh os boot -a . -- --max-jobs 2 --accept-flake-config
 
 switch:
-	nh os switch -a . -- --max-jobs 2
+	nh os switch -a . -- --max-jobs 2 --accept-flake-config
 
 check:
 	nix flake check
@@ -13,7 +13,7 @@ fmt:
 	nix fmt
 
 update:
-	nix flake update
+	nix flake update --accept-flake-config
 	git add flake.lock
 	git commit -m "Update"
 

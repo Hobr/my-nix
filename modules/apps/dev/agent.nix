@@ -3,7 +3,10 @@
   flake.modules.homeManager.agent =
     { pkgs, ... }:
     let
-      llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+      llmPkgs = import inputs.llm-agents.inputs.nixpkgs {
+        inherit (pkgs.stdenv.hostPlatform) system;
+      };
+      llmAgents = (inputs.llm-agents.overlays.shared-nixpkgs llmPkgs llmPkgs).llm-agents;
     in
     {
       programs.pi-coding-agent = {

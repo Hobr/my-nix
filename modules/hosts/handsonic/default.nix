@@ -16,7 +16,7 @@ in
       nixos.desktop
       nixos.dev
 
-      nixos.disko-btrfs-lusk
+      nixos.disko-btrfs-luks
       nixos.bootvine
       nixos.boot-secure
       nixos.tpm

@@ -23,7 +23,6 @@ in
       networking.firewall.trustedInterfaces = [ "virbr0" ];
 
       environment.systemPackages = with pkgs; [
-        virtio-win
         freerdp
       ];
 
@@ -45,6 +44,7 @@ in
       systemd.tmpfiles.rules = [
         "d /var/lib/libvirt/images 0711 root root -"
         "h /var/lib/libvirt/images - - - - +C"
+        "L+ /var/lib/libvirt/images/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
       ];
     };
 }

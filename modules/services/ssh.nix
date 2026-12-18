@@ -54,6 +54,10 @@ in
       };
     };
 
+    home.file.".ssh/id_ed25519.pub".text = ''
+      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFA9RZrEZKg4k/0RgQdnfanyOPjMgB8mXjaUHw1B2fSn mail@hobr.site
+    '';
+
     home.sessionVariables = {
       SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/gcr/ssh";
     };

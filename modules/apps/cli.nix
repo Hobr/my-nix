@@ -122,13 +122,13 @@
           };
         };
 
-        # Tealdeer (tldr)
+        # tldr
         programs.tealdeer = {
           enable = true;
           settings.updates.auto_update = true;
         };
 
-        # Television (通用模糊查找 TUI)
+        # 通用模糊查找
         programs.television = {
           enable = true;
           enableFishIntegration = true;

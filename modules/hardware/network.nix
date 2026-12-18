@@ -47,7 +47,7 @@
     # NetworkManager-wait-online
     systemd.services.NetworkManager-wait-online.enable = false;
 
-    # 网络诊断 (带特权能力封装)
+    # 网络诊断
     programs.bandwhich.enable = true;
     programs.trippy.enable = true;
 

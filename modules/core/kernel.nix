@@ -25,7 +25,7 @@
           "vm.watermark_boost_factor" = 0;
           "vm.watermark_scale_factor" = 125;
 
-          # 提升文件监控上限 (VS Code / Syncthing / CodeGraph)
+          # 提升文件监控上限
           "fs.inotify.max_user_watches" = 524288;
           "fs.inotify.max_user_instances" = 1024;
         };

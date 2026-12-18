@@ -28,7 +28,7 @@ in
       interval = "weekly";
     };
 
-    # Btrfs 自动快照 (btrbk)
+    # Btrfs 自动快照
     systemd.tmpfiles.rules = [
       "v /btrfs/@snapshots 0750 root btrbk -"
     ];

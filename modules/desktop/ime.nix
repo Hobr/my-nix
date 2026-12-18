@@ -1,4 +1,3 @@
-{ lib, ... }:
 {
   flake.modules.homeManager.ime =
     { pkgs, ... }:
@@ -33,11 +32,6 @@
             };
 
             addons = {
-              classicui.globalSection = {
-                Theme = lib.mkForce "plasma";
-                UseDarkTheme = false;
-              };
-
               pinyin.globalSection = {
                 CloudPinyinEnabled = true;
                 CloudPinyinIndex = 2;

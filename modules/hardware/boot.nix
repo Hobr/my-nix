@@ -38,7 +38,7 @@ in
           enable = true;
           autoGenerateKeys.enable = true;
           configurationLimit = 4;
-          pkiBundle = "/etc/secureboot";
+          pkiBundle = "/var/lib/sbctl";
 
           autoEnrollKeys = {
             enable = true;
@@ -56,8 +56,6 @@ in
         };
 
         environment.persistence."/persist".directories = [
-          "/etc/secureboot"
-          "/etc/sbctl"
           "/var/lib/sbctl"
         ];
       };

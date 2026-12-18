@@ -16,6 +16,7 @@ in
       nixos.desktop
       nixos.dev
 
+      nixos.disko-btrfs-lusk
       nixos.bootvine
       nixos.boot-secure
       nixos.tpm
@@ -28,7 +29,6 @@ in
       nixos.proxy
 
       ./_hardware.nix
-      (import ./_filesystem.nix { inherit uid; })
       ./_kernel.nix
 
       (

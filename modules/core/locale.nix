@@ -40,9 +40,35 @@
           source-sans
           source-sans-pro
 
-          windows-fonts
           lxgwPackages.neo-zhisong
           xiaomiPackages.misans
+
+          (windows-fonts.overrideAttrs (old: {
+            src = pkgs.requireFile {
+              name = "Atlas.iso";
+              hash = "sha256-6uvwGf2LBsvh7oRAznKSZ80H7KkDal4NGciRDw2Sdfs=";
+              message = ''
+                先导入本地镜像: nix store add-file /data/ISO/Atlas.iso
+              '';
+            };
+
+            nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.wimlib ];
+
+            unpackPhase = ''
+              runHook preUnpack
+              tempdir=$(mktemp -d)
+              7z x "$src" -o"$tempdir" sources/install.wim
+              mkdir -p fonts
+              wimextract "$tempdir/sources/install.wim" 1 '/Windows/Fonts/*.ttf' '/Windows/Fonts/*.ttc' --dest-dir=fonts --no-acls
+              runHook postUnpack
+            '';
+
+            installPhase = ''
+              runHook preInstall
+              install -Dm444 fonts/* -t "$out/share/fonts/truetype/microsoft"
+              runHook postInstall
+            '';
+          }))
         ];
 
         fontconfig = {

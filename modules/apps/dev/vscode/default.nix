@@ -15,6 +15,7 @@
             "--password-store=gnome-libsecret"
             "--enable-wayland-ime"
             "--wayland-text-input-version=3"
+            "--locale=zh-cn"
           ];
         };
         mutableExtensionsDir = false;

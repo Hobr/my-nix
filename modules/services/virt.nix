@@ -8,12 +8,24 @@ in
     {
       virtualisation.libvirtd = {
         enable = true;
+        onBoot = "ignore";
+        onShutdown = "shutdown";
         qemu = {
           package = pkgs.qemu_kvm;
           runAsRoot = true;
           swtpm.enable = true;
+          vhostUserPackages = [ pkgs.virtiofsd ];
         };
       };
+
+      virtualisation.spiceUSBRedirection.enable = true;
+
+      networking.firewall.trustedInterfaces = [ "virbr0" ];
+
+      environment.systemPackages = with pkgs; [
+        virtio-win
+        freerdp
+      ];
 
       programs.virt-manager.enable = true;
       programs.dconf.enable = true;

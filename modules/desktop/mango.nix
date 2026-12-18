@@ -27,9 +27,8 @@ in
         };
       };
 
-      # Portal 兼容 oo7 与 luciole
       xdg.portal.config.mango = {
-        "org.freedesktop.impl.portal.Secret" = lib.mkForce [ "oo7-portal" ];
+        "org.freedesktop.impl.portal.Secret" = lib.mkForce [ "gnome-keyring" ];
         "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" ];
         "org.freedesktop.impl.portal.Inhibit" = lib.mkForce [ "gtk" ];
       };

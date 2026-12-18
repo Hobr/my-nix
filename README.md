@@ -6,7 +6,12 @@
 sudo -i
 
 # 代理 (按需)
-export all_proxy=socks5://192.168.1.102:7891
+nix --experimental-features "nix-command flakes" run nixpkgs#clash-verge-rev --substituters "https://mirrors.ustc.edu.cn/nix-channels/store"
+
+sudo systemctl set-environment http_proxy="socks5://127.0.0.1:7897" https_proxy="socks5://127.0.0.1:7897" all_proxy="socks5://127.0.0.1:7897"
+sudo systemctl restart nix-daemon
+sudo systemctl show-environment
+export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897
 
 # 拉取配置
 nix-shell -p git --run "git clone https://github.com/Hobr/my-nix.git"
@@ -20,9 +25,9 @@ ls -la /dev/disk/by-id/ | grep nvme
 sed -i 's|(import ./_filesystem.nix { inherit uid; })|nixos.disko-btrfs-luks|; s|nixos.boot-secure|nixos.boot-systemd|' modules/hosts/handsonic/default.nix
 
 # disko
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
+nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- \
   --mode destroy,format,mount \
-  --flake .#default
+  --flake .#handsonic
 
 # 恢复 age keyfile
 install -d -m 700 /mnt/persist/var/lib/sops-nix
@@ -37,7 +42,6 @@ ls -l /mnt/persist/var/lib/sops-nix/key.txt
 # 安装系统
 nixos-install \
   --no-root-passwd \
-  --option accept-flake-config true \
   --show-trace \
   --root /mnt \
   --flake .#handsonic
@@ -54,7 +58,7 @@ reboot
 
 ```bash
 vgchange -ay system && cryptsetup open /dev/system/root luksroot
-sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode mount --flake github:Hobr/my-nix#default
+nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode mount --flake github:Hobr/my-nix#default
 ```
 
 ## 安装后
@@ -66,7 +70,6 @@ sudo nix --experimental-features "nix-command flakes" run github:nix-community/d
 systemctl --failed
 findmnt / /boot /nix /home /persist /data /.swapvol
 swapon --show
-ls -ld /data
 ```
 
 ### SSH/GPG
@@ -79,6 +82,7 @@ ssh -T git@github.com
 
 # GPG (Sequoia)
 sq key import /run/secrets/gpg_private_key
+gpg --import /run/secrets/gpg_private_key
 
 # 标记完全信任密钥
 sq pki link authorize --unconstrained --cert "24A9180E31ABCBE8B8F1CDC3FA76BF63A9A6F0EC" --all

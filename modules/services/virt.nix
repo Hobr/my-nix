@@ -38,13 +38,15 @@ in
       environment.persistence."/persist".directories = [
         "/var/lib/libvirt"
         "/var/lib/qemu"
+        "/var/lib/swtpm-localca"
       ];
 
-      # Btrfs 上关闭 VM 镜像目录 CoW, 避免碎片与写放大
+      # 关闭 VM 镜像目录 CoW
       systemd.tmpfiles.rules = [
         "d /var/lib/libvirt/images 0711 root root -"
         "h /var/lib/libvirt/images - - - - +C"
         "L+ /var/lib/libvirt/images/virtio-win.iso - - - - ${pkgs.virtio-win.src}"
+        "d /var/lib/swtpm-localca 0750 tss tss -"
       ];
     };
 }

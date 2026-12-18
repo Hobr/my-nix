@@ -9,7 +9,7 @@ let
 in
 {
   flake.modules.nixos.sops =
-    { config, ... }:
+    { config, lib, ... }:
     {
       imports = [ inputs.sops-nix.nixosModules.sops ];
 
@@ -51,6 +51,28 @@ in
           mode = "0440";
         };
       };
+
+      system.activationScripts = {
+        prepareSshDir = {
+          deps = [
+            "users"
+            "groups"
+          ];
+          text = ''
+            mkdir -p "${homeDirectory}/.ssh"
+            chown ${user}:users "${homeDirectory}/.ssh"
+            chmod 0700 "${homeDirectory}/.ssh"
+          '';
+        };
+
+        setupSecrets = lib.mkIf (!config.sops.useSystemdActivation) {
+          deps = [ "prepareSshDir" ];
+        };
+      };
+
+      systemd.tmpfiles.rules = [
+        "d ${homeDirectory}/.ssh 0700 ${user} users -"
+      ];
 
       nix.extraOptions = ''
         !include ${config.sops.templates."nix-access-tokens.conf".path}

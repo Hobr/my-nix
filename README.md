@@ -14,7 +14,7 @@ sudo systemctl show-environment
 export https_proxy=http://127.0.0.1:7897 http_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897
 
 # 拉取配置
-nix-shell -p git --run "git clone https://github.com/Hobr/my-nix.git"
+nix-shell -p git --run "git clone git@github.com:Hobr/my-nix.git"
 cd my-nix
 
 su

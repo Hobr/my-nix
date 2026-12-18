@@ -37,6 +37,8 @@
 
         # USB
         USB_EXCLUDE_BTUSB = 1;
+        USB_EXCLUDE_AUDIO = 1;
+        USB_DENYLIST = "046d:0aba";
       };
     };
     systemd.services.tlp.after = [ "boot.automount" ];

@@ -19,6 +19,7 @@ in
     # Syncthing
     services.syncthing.enable = true;
 
-    systemd.user.services.syncthing.Service.UnsetEnvironment = "all_proxy ALL_PROXY";
+    systemd.user.services.syncthing.Service.UnsetEnvironment =
+      "all_proxy ALL_PROXY http_proxy HTTP_PROXY https_proxy HTTPS_PROXY";
   };
 }

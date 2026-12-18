@@ -9,6 +9,8 @@ let
   inherit (config.flake.modules) nixos;
 in
 {
+  flake.diskoConfigurations.handsonic = ./_disko.nix;
+
   flake.nixosConfigurations.handsonic = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
@@ -16,7 +18,7 @@ in
       nixos.desktop
       nixos.dev
 
-      nixos.disko-btrfs-luks
+      nixos.disko
       nixos.bootvine
       nixos.boot-secure
       nixos.tpm
@@ -28,6 +30,7 @@ in
       nixos.virt
       nixos.proxy
 
+      ./_disko.nix
       ./_hardware.nix
       ./_kernel.nix
 
@@ -35,6 +38,9 @@ in
         { config, ... }:
         {
           networking.hostName = "handsonic";
+
+          systemd.tmpfiles.rules = [ "d /data 0755 ${user} users -" ];
+          services.btrbk.instances.btrbk.settings.volume."/btrfs".subvolume."@data" = { };
 
           sops.secrets.user_password = {
             sopsFile = self + "/secrets/handsonic.yaml";

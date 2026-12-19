@@ -15,10 +15,6 @@
       imports = [ inputs.disko.nixosModules.disko ];
 
       fileSystems."/persist".neededForBoot = true;
-      fileSystems."/boot".options = [
-        "x-systemd.automount"
-        "x-systemd.idle-timeout=60"
-      ];
     };
   };
 }

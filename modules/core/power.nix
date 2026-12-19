@@ -41,7 +41,6 @@
         USB_DENYLIST = "046d:0aba";
       };
     };
-    systemd.services.tlp.after = [ "boot.automount" ];
 
     # Logind
     services.logind = {

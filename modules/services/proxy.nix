@@ -204,6 +204,9 @@ in
                 "+.steamcontent.com":
                   - https://223.5.5.5/dns-query
                   - https://1.12.12.12/dns-query
+                "+.steamserver.net":
+                  - https://223.5.5.5/dns-query
+                  - https://1.12.12.12/dns-query
 
             # 订阅源
             proxy-providers:
@@ -294,6 +297,7 @@ in
               - GEOSITE,category-ai-!cn,AI
               # 国内游戏平台与系统 CDN 直连优化
               - DOMAIN-SUFFIX,steamcontent.com,Direct
+              - DOMAIN-SUFFIX,steamserver.net,Direct
               - GEOSITE,steam@cn,Direct
               - GEOSITE,category-games-cn,Direct
               - GEOSITE,category-games@cn,Direct

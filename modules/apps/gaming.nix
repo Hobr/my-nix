@@ -53,26 +53,32 @@ in
       home-manager.users.${user}.imports = [ config.flake.modules.homeManager.gaming ];
     };
 
-  flake.modules.homeManager.gaming = {
-    programs.mangohud = {
-      enable = true;
-      settings = {
-        legacy_layout = false;
-        position = "top-left";
-        toggle_hud = "Shift_R+F12";
-        fps = true;
-        frametime = true;
-        frame_timing = true;
-        gpu_stats = true;
-        gpu_temp = true;
-        gpu_power = true;
-        vram = true;
-        cpu_stats = true;
-        cpu_temp = true;
-        cpu_power = true;
-        ram = true;
-        gamemode = true;
+  flake.modules.homeManager.gaming =
+    { pkgs, ... }:
+    {
+      home.packages = with pkgs; [
+        (bottles.override { removeWarningPopup = true; })
+      ];
+
+      programs.mangohud = {
+        enable = true;
+        settings = {
+          legacy_layout = false;
+          position = "top-left";
+          toggle_hud = "Shift_R+F12";
+          fps = true;
+          frametime = true;
+          frame_timing = true;
+          gpu_stats = true;
+          gpu_temp = true;
+          gpu_power = true;
+          vram = true;
+          cpu_stats = true;
+          cpu_temp = true;
+          cpu_power = true;
+          ram = true;
+          gamemode = true;
+        };
       };
     };
-  };
 }

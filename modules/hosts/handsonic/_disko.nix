@@ -98,7 +98,7 @@ in
 
               "@data" = {
                 mountpoint = "/data";
-                mountOptions = btrfsOpts;
+                mountOptions = btrfsOpts ++ [ "x-gvfs-trash" ];
               };
 
               "@snapshots" = { };

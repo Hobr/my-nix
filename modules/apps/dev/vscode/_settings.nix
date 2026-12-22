@@ -106,6 +106,10 @@
       "**/.cargo" = true;
     };
 
+    "tombi.env" = {
+      TOMBI_SCHEMA_TRUSTED_HOSTS = "www.schemastore.org";
+    };
+
     "yaml.disableSchemaDetection" = [
       "**/.github/workflows/*.yml"
       "**/.github/workflows/*.yaml"

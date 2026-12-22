@@ -208,7 +208,6 @@
           doggo
           xh
           hyperfine
-          just
           scooter
           lazyjournal
         ];

@@ -15,6 +15,7 @@ fmt:
 update:
 	nix flake update --accept-flake-config
 	git add flake.lock
+	pi update --extensions
 	git commit -m "Update"
 
 history:

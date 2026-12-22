@@ -2,6 +2,12 @@
   flake.modules.homeManager.ime =
     { pkgs, ... }:
     {
+      systemd.user.sessionVariables = {
+        XMODIFIERS = "@im=fcitx";
+        SDL_IM_MODULE = "fcitx";
+        GLFW_IM_MODULE = "ibus";
+      };
+
       i18n.inputMethod = {
         enable = true;
         type = "fcitx5";

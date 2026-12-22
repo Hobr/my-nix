@@ -45,6 +45,23 @@ in
     }:
     let
       colors = config.lib.stylix.colors;
+      sessionEnv = {
+        XCURSOR_THEME = config.stylix.cursor.name;
+        XCURSOR_SIZE = toString config.stylix.cursor.size;
+        QT_QPA_PLATFORM = "wayland;xcb";
+        QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
+        QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+        NIXOS_OZONE_WL = "1";
+        GDK_BACKEND = "wayland,x11";
+        XDG_SESSION_TYPE = "wayland";
+        SDL_VIDEODRIVER = "wayland";
+        MOZ_ENABLE_WAYLAND = "1";
+        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+        LIBVA_DRIVER_NAME = "nvidia";
+        NVD_BACKEND = "direct";
+        ELECTRON_OZONE_PLATFORM_HINT = "auto";
+        GSK_RENDERER = "gl";
+      };
     in
     {
       imports = [ inputs.mango.hmModules.mango ];
@@ -56,6 +73,8 @@ in
       };
 
       config = {
+        systemd.user.sessionVariables = sessionEnv;
+
         home.packages = with pkgs; [
           grim
           slurp
@@ -75,23 +94,7 @@ in
 
           settings = {
             # 环境变量
-            env = [
-              "XCURSOR_THEME,${config.stylix.cursor.name}"
-              "XCURSOR_SIZE,${toString config.stylix.cursor.size}"
-              "QT_QPA_PLATFORM,wayland;xcb"
-              "QT_WAYLAND_DISABLE_WINDOWDECORATION,1"
-              "QT_AUTO_SCREEN_SCALE_FACTOR,1"
-              "NIXOS_OZONE_WL,1"
-              "GDK_BACKEND,wayland,x11"
-              "XDG_SESSION_TYPE,wayland"
-              "SDL_VIDEODRIVER,wayland"
-              "MOZ_ENABLE_WAYLAND,1"
-              "__GLX_VENDOR_LIBRARY_NAME,nvidia"
-              "LIBVA_DRIVER_NAME,nvidia"
-              "NVD_BACKEND,direct"
-              "ELECTRON_OZONE_PLATFORM_HINT,auto"
-              "GSK_RENDERER,gl"
-            ];
+            env = lib.mapAttrsToList (k: v: "${k},${v}") sessionEnv;
 
             # 视效与动画
             blur = 1;

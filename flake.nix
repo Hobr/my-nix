@@ -5,6 +5,7 @@
       "https://mirror.nju.edu.cn/nix-channels/store"
 
       "https://cache.numtide.com"
+      "https://codex-desktop-linux.cachix.org"
       "https://cache.bingshan.org"
       "https://nix-community.cachix.org"
       "https://cache.nixos-cuda.org"
@@ -13,6 +14,7 @@
 
     extra-trusted-public-keys = [
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "codex-desktop-linux.cachix.org-1:nX/xy6AdK9hQE24A8ALGjkCKj2ObFmcnemiL5Cid4nk="
       "cache.bingshan.org-1:HqcG/vJ7jeSLU48jV4yg8Ot+rUPP2v0vIAAnDEqVSvk="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
@@ -62,6 +64,7 @@
     # 软件
     ## 人工智能
     llm-agents.url = "github:numtide/llm-agents.nix";
+    codex-desktop-linux.url = "github:ilysenko/codex-desktop-linux";
     ## VS Code
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";

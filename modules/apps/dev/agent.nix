@@ -1,5 +1,16 @@
-{ inputs, ... }:
+{ config, inputs, ... }:
+let
+  inherit (config.meta) user;
+in
 {
+  flake.modules.nixos.agent = {
+    imports = [ inputs.codex-desktop-linux.nixosModules.default ];
+
+    programs.codexDesktopLinux.enable = true;
+
+    home-manager.users.${user}.imports = [ config.flake.modules.homeManager.agent ];
+  };
+
   flake.modules.homeManager.agent =
     { pkgs, ... }:
     let
@@ -14,11 +25,12 @@
         package = llmAgents.pi;
       };
 
-      home.packages = [
-        llmAgents.antigravity-cli
-        llmAgents.antigravity-hub
-        llmAgents.codegraph
-        llmAgents.tokscale
+      home.packages = with llmAgents; [
+        antigravity-cli
+        antigravity-hub
+        codex
+        codegraph
+        tokscale
       ];
     };
 }

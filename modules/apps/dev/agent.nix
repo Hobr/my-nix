@@ -29,6 +29,7 @@ in
         antigravity-cli
         antigravity-hub
         codex
+        orca
         codegraph
         tokscale
       ];

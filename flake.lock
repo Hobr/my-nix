@@ -502,11 +502,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798113909,
-        "narHash": "sha256-hzQg6XKDrGqcHmOgPqSA/Rk39KYmsQc+4YyEBgBEsrQ=",
+        "lastModified": 1798114619,
+        "narHash": "sha256-rt9ZTIafSvjgotz8HZgxmY2nstKW1PSgbgZ3NmNx4VU=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "ef96de65b6da6ce459e4342bdd0d535a5dc8951d",
+        "rev": "5a2efdb8338aab1c8a180e99c198f72ffe5e4a43",
         "type": "github"
       },
       "original": {

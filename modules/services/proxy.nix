@@ -285,7 +285,6 @@ in
               - IP-CIDR,1.1.1.1/32,Proxy,no-resolve
               - IP-CIDR,8.8.8.8/32,Proxy,no-resolve
               # P2P 与文件同步进程强制直连
-              - PROCESS-NAME,zerotier-one,DIRECT
               - PROCESS-NAME,syncthing,DIRECT
               - PROCESS-NAME,qbittorrent,DIRECT
               - PROCESS-NAME,aria2c,DIRECT

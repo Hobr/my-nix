@@ -28,7 +28,6 @@ in
       nixos.mosh
       nixos.nh
       nixos.ld
-      nixos.zerotier
     ];
 
     environment.persistence."/persist".enable = lib.mkDefault false;

@@ -14,6 +14,8 @@ in
     };
 
     users.users.${user}.openssh.authorizedKeys.keys = [
+      # OnePlus
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGHIYXY5coDxuGsg+DcYRRI/2/AjU0YOqh4m3yLm1Z61"
     ];
 
     environment.persistence."/persist".files = [

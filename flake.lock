@@ -108,11 +108,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798101913,
-        "narHash": "sha256-m93lEL3bMsOn/82ur1ngs/bTxed2w2YW6KmuWBPM89I=",
+        "lastModified": 1798201242,
+        "narHash": "sha256-81/Ly1WBAFn4yGXlW3pB2ngqM+4u1oRGnUr8cy+/hxk=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "ed2a8c9b440d69fcf3ef60816c801c9f22025a7a",
+        "rev": "67359755c42ac613e66fde6678ae38dfbaada062",
         "type": "github"
       },
       "original": {
@@ -149,11 +149,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1798095784,
-        "narHash": "sha256-YtWofXYenA/6MLj2K0pQROAbgxejFhV2RKy+Cyg6lWE=",
+        "lastModified": 1798214919,
+        "narHash": "sha256-t8yncktZTK5d8H2t/wm5r/8CjfcLxYBpnFonwky4NVc=",
         "owner": "ilysenko",
         "repo": "codex-desktop-linux",
-        "rev": "afd0c389a53427ec8b283a04399915c268a932cb",
+        "rev": "55f3451864da421a08bccb736bee35dbe737391b",
         "type": "github"
       },
       "original": {
@@ -528,11 +528,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1798179668,
-        "narHash": "sha256-rryS45u07x7IvGulpAe+VQ+VDZ7mKbjH9MzINp+N1Nw=",
+        "lastModified": 1798208778,
+        "narHash": "sha256-9jrjoAAR0qNKWTUwBXi9e7+XfRf5Myp0zChMDk5tzvU=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "0f725ce2ceef07919739de704a96b76fd97b7f0c",
+        "rev": "726a407768458af50c4f9c7e0c546375ac0574f0",
         "type": "github"
       },
       "original": {

@@ -824,11 +824,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1798832451,
-        "narHash": "sha256-GAGyk1V+HICNOTTehsgzui7J4S6xGE3IhE05MZ164hg=",
+        "lastModified": 1798894303,
+        "narHash": "sha256-EMlanSnyTZivSFXHYvCuAv7MfwmZ+D82IdyR5Q/KbUA=",
         "owner": "danth",
         "repo": "stylix",
-        "rev": "4da0388198620721f0ea4df2f6a92e2869edf1df",
+        "rev": "7082ce9712999efd9b28aa83f8dc50ad70ae35f7",
         "type": "github"
       },
       "original": {
